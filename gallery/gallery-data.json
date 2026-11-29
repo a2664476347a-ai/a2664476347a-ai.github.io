@@ -306,6 +306,11 @@
       "category": "Edinburgh"
     },
     {
+      "src": "/img/Edinburgh/queensferry.jpg",
+      "title": "queensferry",
+      "category": "Edinburgh"
+    },
+    {
       "src": "/img/Edinburgh/robe.jpg",
       "title": "robe",
       "category": "Edinburgh"
@@ -668,6 +673,11 @@
     {
       "src": "/img/other/bflr2.jpg",
       "title": "bflr2",
+      "category": "other"
+    },
+    {
+      "src": "/img/other/black-myth-wukong-wbmqz.jpg",
+      "title": "black myth wukong wbmqz",
       "category": "other"
     },
     {
