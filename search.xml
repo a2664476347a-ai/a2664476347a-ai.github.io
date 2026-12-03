@@ -4,6 +4,31 @@
   
     
     <entry>
+      <title>准备考试，雾都</title>
+      <link href="/2026/12/03/%E5%87%86%E5%A4%87%E8%80%83%E8%AF%95%EF%BC%8C%E9%9B%BE%E9%83%BD/"/>
+      <url>/2026/12/03/%E5%87%86%E5%A4%87%E8%80%83%E8%AF%95%EF%BC%8C%E9%9B%BE%E9%83%BD/</url>
+      
+        <content type="html"><![CDATA[<p>今天周四，明天就要presentation了，虽然我就讲一会，但是还是有点紧张的。</p><p>案后下午的时候起雾了，拍了几张照。</p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/6919b35df5c57d45ba0140b0eba61ddd.jpg" alt="6919b35df5c57d45ba0140b0eba61ddd" style="zoom:50%;" /><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/c62f7e93dec3e8b30affcc69ad9e61a9.jpg" alt="c62f7e93dec3e8b30affcc69ad9e61a9" style="zoom:50%;" />]]></content>
+      
+      
+      <categories>
+          
+          <category> 日记 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 日记 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>曼联，绝区零，LA，复习继续，后天presentation，土耳其计划</title>
       <link href="/2026/12/02/%E6%9B%BC%E8%81%94%EF%BC%8C%E7%BB%9D%E5%8C%BA%E9%9B%B6%EF%BC%8CLA%EF%BC%8C%E5%A4%8D%E4%B9%A0%E7%BB%A7%E7%BB%AD%EF%BC%8C%E5%90%8E%E5%A4%A9presentation%EF%BC%8C%E5%9C%9F%E8%80%B3%E5%85%B6%E8%AE%A1%E5%88%92/"/>
       <url>/2026/12/02/%E6%9B%BC%E8%81%94%EF%BC%8C%E7%BB%9D%E5%8C%BA%E9%9B%B6%EF%BC%8CLA%EF%BC%8C%E5%A4%8D%E4%B9%A0%E7%BB%A7%E7%BB%AD%EF%BC%8C%E5%90%8E%E5%A4%A9presentation%EF%BC%8C%E5%9C%9F%E8%80%B3%E5%85%B6%E8%AE%A1%E5%88%92/</url>
@@ -123,7 +148,7 @@
       <link href="/2026/11/29/Mind,%20matter%20and%20Language/"/>
       <url>/2026/11/29/Mind,%20matter%20and%20Language/</url>
       
-        <content type="html"><![CDATA[<p>本文为Mind，Matter and Language课程的导览，在这门课中，我们学习了两个东西：</p><ol><li>Philosophy of Mind</li><li>Philosophy of Language</li></ol><p>前者讨论心灵与世界的关系，后者讨论语言与世界的关系。</p><hr><p>我学下来感觉不是特别的难吧，尤其是前半部分讨论Mind的时候，学到的唯物主义与唯心主义二元论的部分，很有感触。</p><p>如果你是一个常常读哲学史，经常看西方哲学著作的人，你就会发现相比于马哲所提倡的唯物主义辩证法，西方常常充斥着唯心主义。</p><p>比如毕达哥拉斯就曾提出过万物皆数的概念；柏拉图就利用洞穴这个例子，证明物质只是表象而已；甚至笛卡尔的那句：“我思故我在。”</p><p>即便我本人已经看过他们的相关著作，但我仍旧保持唯物主义的立场，毕竟谁会首先个怀疑自己身边真的能感接触到的物体呢？</p><pre class="mermaid">flowchart TB    A["Philosophy of Mind"]    A --> W1["Identity theory"]    A --> W2["Functionalism"]    A --> W3["Dualism"]    A --> W4["Intentionality"]    A --> W5["Externalism"]   linkStyle default interpolate linear         click W1 href "/MML/mind/identity/"    click W2 href "/MML/mind/functionalism/"    click W3 href "/MML/mind/dualism/"    click W4 href "/MML/mind/intentionality/"    click W5 href "/MML/mind/externalism/"</pre><hr><p>在课程的后半部分，我们主要讨论了语言和物质的关系，这个世界会不会被语言影响呢，如果是那语言是如何影响世界的呢？这就是我们所要讨论的事情。</p><p>在这部分我们会讨论以下话题：</p><ul><li>Meanning and intensions, 我们是如何表达我们说话的意思的，以及当我们使用语言时，我们究竟在干什么？</li><li>Implicatures, 我们在日常语言中有些东西似乎没有说出来，别人就会懂，就会理解，这是为什么？</li><li>Performatives, 当我们使用语言时，我们往往不仅仅是进行简单的交流。例如，当我对你说“我道歉”时，似乎我不仅仅是在表达一个陈述，同时也在实施一种表达歉意的行为。</li><li>Meaning and Reference, 一如诸子百家里的名家，他们总是为了物体得到名称而争辩，在这里我们讲向他们一样，讨论名字和与之相连的物体之间有什么关系。</li><li>Descriptivist Theories of Names, 不同于上面基于Frege的研究，本部分会回到Mill的理论，研究他的后继者Saul Kripke在该领域的新见解。</li></ul><pre class="mermaid">flowchart TB    A["Philosophy of Language"]    A --> W1["Meaning and Intentions"]    A --> W2["Implicature"]    A --> W3["Speech Acts"]    A --> W4["Fregean Theory of Names"]    A --> W5["Millian Theory of Names"]    linkStyle default interpolate linear    click W1 href "/MML/language/meaning-and-intentions/"    click W2 href "/MML/language/implicature/"    click W3 href "/MML/language/speech-acts/"    click W4 href "/MML/language/fregean/"    click W5 href "/MML/language/millian/"</pre>]]></content>
+        <content type="html"><![CDATA[<p>本文为Mind，Matter and Language课程的导览，在这门课中，我们学习了两个东西：</p><ol><li>Philosophy of Mind</li><li>Philosophy of Language</li></ol><p>前者讨论心灵与世界的关系，后者讨论语言与世界的关系。</p><hr><p>我学下来感觉不是特别的难吧，尤其是前半部分讨论Mind的时候，学到的唯物主义与唯心主义二元论的部分，很有感触。</p><p>如果你是一个常常读哲学史，经常看西方哲学著作的人，你就会发现相比于马哲所提倡的唯物主义辩证法，西方常常充斥着唯心主义。</p><p>比如毕达哥拉斯就曾提出过万物皆数的概念；柏拉图就利用洞穴这个例子，证明物质只是表象而已；甚至笛卡尔的那句：“我思故我在。”</p><p>即便我本人已经看过他们的相关著作，但我仍旧保持唯物主义的立场，毕竟谁会首先个怀疑自己身边真的能感接触到的物体呢？</p><p>​    </p><pre class="mermaid">flowchart TB    A["Philosophy of Mind"]    A --> W1["Identity theory"]    A --> W2["Functionalism"]    A --> W3["Dualism"]    A --> W4["Intentionality"]    A --> W5["Externalism"]   linkStyle default interpolate linear         click W1 href "/MML/mind/identity/"    click W2 href "/MML/mind/functionalism/"    click W3 href "/MML/mind/dualism/"    click W4 href "/MML/mind/intentionality/"    click W5 href "/MML/mind/externalism/"</pre><hr><p>在课程的后半部分，我们主要讨论了语言和物质的关系，这个世界会不会被语言影响呢，如果是那语言是如何影响世界的呢？这就是我们所要讨论的事情。</p><p>在这部分我们会讨论以下话题：</p><ul><li>Meanning and intensions, 我们是如何表达我们说话的意思的，以及当我们使用语言时，我们究竟在干什么？</li><li>Implicatures, 我们在日常语言中有些东西似乎没有说出来，别人就会懂，就会理解，这是为什么？</li><li>Performatives, 当我们使用语言时，我们往往不仅仅是进行简单的交流。例如，当我对你说“我道歉”时，似乎我不仅仅是在表达一个陈述，同时也在实施一种表达歉意的行为。</li><li>Meaning and Reference, 一如诸子百家里的名家，他们总是为了物体得到名称而争辩，在这里我们讲向他们一样，讨论名字和与之相连的物体之间有什么关系。</li><li>Descriptivist Theories of Names, 不同于上面基于Frege的研究，本部分会回到Mill的理论，研究他的后继者Saul Kripke在该领域的新见解。</li></ul><pre class="mermaid">flowchart TB    A["Philosophy of Language"]    A --> W1["Meaning and Intentions"]    A --> W2["Implicature"]    A --> W3["Speech Acts"]    A --> W4["Fregean Theory of Names"]    A --> W5["Kripke Theory of Names"]    linkStyle default interpolate linear    click W1 href "/MML/language/meaning-and-intentions/"    click W2 href "/MML/language/implicature/"    click W3 href "/MML/language/speech-acts/"    click W4 href "/MML/language/fregean/"    click W5 href "/MML/language/kripke/"</pre>]]></content>
       
       
       <categories>
@@ -5683,9 +5708,9 @@
             
             <tag> cs2 </tag>
             
-            <tag> 游戏 </tag>
-            
             <tag> 爱丁堡生活 </tag>
+            
+            <tag> 游戏 </tag>
             
         </tags>
       
@@ -5797,9 +5822,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 游戏 </tag>
-            
             <tag> 爱丁堡生活 </tag>
+            
+            <tag> 游戏 </tag>
             
         </tags>
       
@@ -5853,9 +5878,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 游戏 </tag>
-            
             <tag> 爱丁堡生活 </tag>
+            
+            <tag> 游戏 </tag>
             
         </tags>
       
@@ -5934,9 +5959,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 互联网 </tag>
-            
             <tag> 爱丁堡生活 </tag>
+            
+            <tag> 互联网 </tag>
             
         </tags>
       
@@ -6908,9 +6933,9 @@
       
         <tags>
             
-            <tag> 琉璃的宝石 </tag>
-            
             <tag> 喜好与就业 </tag>
+            
+            <tag> 琉璃的宝石 </tag>
             
             <tag> 科普番 </tag>
             
@@ -7218,9 +7243,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 罢工 </tag>
-            
             <tag> 琉璃的宝石 </tag>
+            
+            <tag> 罢工 </tag>
             
         </tags>
       
@@ -7247,9 +7272,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 琉璃的宝石 </tag>
-            
             <tag> 喜好与就业 </tag>
+            
+            <tag> 琉璃的宝石 </tag>
             
         </tags>
       
