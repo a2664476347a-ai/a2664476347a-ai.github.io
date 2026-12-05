@@ -471,11 +471,6 @@
       "category": "important"
     },
     {
-      "src": "/img/important/logic.jpg",
-      "title": "logic",
-      "category": "important"
-    },
-    {
       "src": "/img/important/math.jpg",
       "title": "math",
       "category": "important"
@@ -493,6 +488,11 @@
     {
       "src": "/img/important/philosophy.jpg",
       "title": "philosophy",
+      "category": "important"
+    },
+    {
+      "src": "/img/important/practical.jpg",
+      "title": "practical",
       "category": "important"
     },
     {

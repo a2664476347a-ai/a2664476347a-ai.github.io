@@ -4,6 +4,25 @@
   
     
     <entry>
+      <title>Linear Algebra 2</title>
+      <link href="/2026/12/05/Linear%20Algebra%202/"/>
+      <url>/2026/12/05/Linear%20Algebra%202/</url>
+      
+        <content type="html"><![CDATA[<p>本节课基于Axler的《Linear Algebra Done Right》，主要研究进阶一点的线性代数。</p><p>线性代数其实是一个特殊知识群，你可以自由地规划该如何学习它，与Linear Algebra 1 相比，Linear Algebra 2 则进一步研究抽象向量空间、线性映射及其结构性质。</p><p>所以，本节课也会更难，我一度都要在polynomial和space里沉沦了。</p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/coverLADR4e.png" alt="img" style="zoom: 25%;" /><hr><pre class="mermaid">flowchart TB    A["Linear Algebra 2"]    A --> W1["Vector space"]    A --> W2["Linear map"]    A --> W3["Linear operator"]    A --> W4["Inner Product space"]    A --> W5["Advanced topics"]   linkStyle default interpolate linear       click W1 href "/linear-algebra-2/vector-spaces/"    click W2 href "/linear-algebra-2/linear-maps/"    click W3 href "/linear-algebra-2/linear-operators/"    click W4 href "/linear-algebra-2/inner-product-spaces/"    click W5 href "/linear-algebra-2/advanced-topics/"</pre>]]></content>
+      
+      
+      <categories>
+          
+          <category> linear-algebra </category>
+          
+      </categories>
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>考试结束，分析哲学，酒店预定</title>
       <link href="/2026/12/04/%E8%80%83%E8%AF%95%E7%BB%93%E6%9D%9F%EF%BC%8C%E5%88%86%E6%9E%90%E5%93%B2%E5%AD%A6%EF%BC%8C%E9%85%92%E5%BA%97%E9%A2%84%E5%AE%9A/"/>
       <url>/2026/12/04/%E8%80%83%E8%AF%95%E7%BB%93%E6%9D%9F%EF%BC%8C%E5%88%86%E6%9E%90%E5%93%B2%E5%AD%A6%EF%BC%8C%E9%85%92%E5%BA%97%E9%A2%84%E5%AE%9A/</url>
@@ -5507,9 +5526,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> galgame </tag>
-            
             <tag> LPL </tag>
+            
+            <tag> galgame </tag>
             
             <tag> 行程规划 </tag>
             
@@ -5731,9 +5750,9 @@
             
             <tag> LPL </tag>
             
-            <tag> 爱丁堡生活 </tag>
-            
             <tag> cs2 </tag>
+            
+            <tag> 爱丁堡生活 </tag>
             
             <tag> 游戏 </tag>
             
@@ -7985,16 +8004,16 @@
     
     
     <entry>
-      <title>开始（普通哲学）</title>
-      <link href="/2026/03/10/%E5%BC%80%E5%A7%8B%E6%99%AE%E9%80%9A%E5%93%B2%E5%AD%A6/"/>
-      <url>/2026/03/10/%E5%BC%80%E5%A7%8B%E6%99%AE%E9%80%9A%E5%93%B2%E5%AD%A6/</url>
+      <title>Morality and Value</title>
+      <link href="/2026/03/10/Morality%20and%20Value/"/>
+      <url>/2026/03/10/Morality%20and%20Value/</url>
       
         <content type="html"><![CDATA[<p>本栏目聚焦于一些比较杂的哲学问题，这些问题来源于我大一时期学的哲学课，本栏目会关注一些特别的问题，例如康德的道德至上论，自由言论，女性地位... 本人目前在爱丁堡大学学数学和哲学，会把相应笔记上传到博客。</p><p>我对于这门课或者说对于这些个话题的理解有点参差不齐，如有不对还望指正。</p><pre class="mermaid">flowchart TDP[哲学]P --> A[幸福与福祉]P --> B[道德理论]P --> C[存在主义]P --> D[政治哲学]P --> E[应用伦理学]B --> B1[结果主义 / 功利主义]B --> B2[义务论（康德）]B --> B3[德性伦理]D --> D1[自利、道德与国家]D --> D2[政治义务]D --> D3[言论自由]D --> D4[市场与道德]E --> E1[人口伦理]E --> E2[性伦理]click A "/philosophy/well-being/"click B1 "/philosophy/consequentialism/"click B2 "/philosophy/deontology/"click B3 "/philosophy/virtue-ethics/"click C "/philosophy/existentialism/"click D1 "/philosophy/state/"click D2 "/philosophy/political-obligation/"click D3 "/philosophy/free-speech/"click D4 "/philosophy/markets/"click E1 "/philosophy/population-ethics/"click E2 "/philosophy/sexual-ethics/"style P fill:#16a085,color:#fff</pre>]]></content>
       
       
       <categories>
           
-          <category> philosophy </category>
+          <category> practical-philosophy </category>
           
       </categories>
       
@@ -8004,16 +8023,16 @@
     
     
     <entry>
-      <title>开始（逻辑学）</title>
-      <link href="/2026/03/10/%E5%BC%80%E5%A7%8B%E9%80%BB%E8%BE%91%E5%AD%A6/"/>
-      <url>/2026/03/10/%E5%BC%80%E5%A7%8B%E9%80%BB%E8%BE%91%E5%AD%A6/</url>
+      <title>Logic1</title>
+      <link href="/2026/03/10/Logic1/"/>
+      <url>/2026/03/10/Logic1/</url>
       
         <content type="html"><![CDATA[<p>本栏目来自于本人大一下半学期哲学课程中所包含的逻辑学，我们主要上的是sentential logic 和 Aristotle logic (predicate logic）本人目前在爱丁堡大学学数学和哲学，会把相应笔记上传到博客。</p><p>对我而言逻辑学和语言学很像，都是通过缩句来找到自然语言的本身的逻辑，所以我觉得挺简单的（至少在学predicate logic 之前）</p><pre class="mermaid">graph TD    Logic --> Language    Logic --> Structure    Logic --> Meaning    Logic --> Reasoning    Language --> Sentential    Language --> Predicate    Structure --> Parsing    Structure --> Scope    Meaning --> Truth        Reasoning --> Validity    %% click links    click Sentential "/logic/sentential-logic"    click Predicate "/logic/predicate-logic"    click Parsing "/logic/parsing"    click Scope "/logic/scope"    click Truth "/logic/truth-tables"    click Validity "/logic/validity"</pre>]]></content>
       
       
       <categories>
           
-          <category> logic </category>
+          <category> philosophy </category>
           
       </categories>
       
@@ -8042,9 +8061,9 @@
     
     
     <entry>
-      <title>开始(线性代数）</title>
-      <link href="/2026/03/10/%E5%BC%80%E5%A7%8B%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/"/>
-      <url>/2026/03/10/%E5%BC%80%E5%A7%8B%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/</url>
+      <title>Linear Algebra 1</title>
+      <link href="/2026/03/10/Linear%20Algebra%201/"/>
+      <url>/2026/03/10/Linear%20Algebra%201/</url>
       
         <content type="html"><![CDATA[<p>本栏目聚焦于线性代数的学习，所涉及内容费曼的《应用线性代数与矩阵方法》... 本人目前在爱丁堡大学学数学和哲学，会把相应笔记上传到博客。</p><p>实话说线性代数是我现在最喜欢的一门课了，因为它相对来说更偏向应用数学。</p><div style="margin-top:40px"><pre class="mermaid">%%{init: {"themeVariables": {"fontSize": "40px"}} }%%flowchart TDA[Linear Algebra]A --> B[Vector]A --> C[Matrix]A --> D[Linear System]A --> E[Least Squares and Matrix Geometry]A --> F[Orthogonal]A --> G[Eigenvalue and Eigenvector]A --> H[Application]H --> I[Population Model]H --> J[Markov chain]H --> K[Singular Value Decomposition]click B "/linear/vector/"click C "/linear/matrix/"click D "/linear/linear-system/"click E "/linear/least-squares/"click F "/linear/orthogonal/"click G "/linear/eigenvalue/"click I "/linear/population/"click J "/linear/markov/"click K "/linear/svd/"</pre>]]></content>
       
