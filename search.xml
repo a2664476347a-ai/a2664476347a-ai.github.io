@@ -4,6 +4,31 @@
   
     
     <entry>
+      <title>丝之歌，North Berwick</title>
+      <link href="/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/"/>
+      <url>/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/</url>
+      
+        <content type="html"><![CDATA[<p>今天是周日，难得的好天气，我一早就去North Berwick去玩了。</p><p>那里风景挺不错的，还算比较成熟的商业区。</p><div class="travel-collage">  <a class="photo photo-1" href="/img/Edinburgh/arthur-seat/1.jpg" target="_blank">    <img src="/img/Edinburgh/NB1.jpg" alt="Arthur's Seat 远景">  <a class="photo photo-2" href="/img/Edinburgh/arthur-seat/3.jpg" target="_blank">    <img src="/img/Edinburgh/NB2.jpg" alt="爱丁堡山顶景色">      <a class="photo photo-3" href="/img/Edinburgh/arthur-seat/1.jpg" target="_blank">    <img src="/img/Edinburgh/NB3.jpg" alt="Arthur's Seat 远景">      <a class="photo photo-4" href="/img/Edinburgh/arthur-seat/1.jpg" target="_blank">    <img src="/img/Edinburgh/NB4.jpg" alt="Arthur's Seat 远景">      <a class="photo photo-5" href="/img/Edinburgh/arthur-seat/1.jpg" target="_blank">    <img src="/img/Edinburgh/NB5.jpg" alt="Arthur's Seat 远景">      <a class="photo photo-6" href="/img/Edinburgh/arthur-seat/1.jpg" target="_blank">    <img src="/img/Edinburgh/NB6.jpg" alt="Arthur's Seat 远景">      <a class="photo photo-7" href="/img/Edinburgh/arthur-seat/1.jpg" target="_blank">    <img src="/img/Edinburgh/NB7.jpg" alt="Arthur's Seat 远景">  </a></div><hr><p>回来之后，我玩了一会丝之歌，新开了一个存档，我感觉我的技术真的有所提升，我一遍过蕾丝，4遍过四手机械……</p><p>感觉易如反掌啊。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 日记 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 日记 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>小息一天</title>
       <link href="/2026/12/05/%E5%B0%8F%E6%81%AF%E4%B8%80%E5%A4%A9/"/>
       <url>/2026/12/05/%E5%B0%8F%E6%81%AF%E4%B8%80%E5%A4%A9/</url>
@@ -33,7 +58,7 @@
       <link href="/2026/12/05/Linear%20Algebra%202/"/>
       <url>/2026/12/05/Linear%20Algebra%202/</url>
       
-        <content type="html"><![CDATA[<p>本节课基于Axler的《Linear Algebra Done Right》，主要研究进阶一点的线性代数。</p><p>线性代数其实是一个特殊知识群，你可以自由地规划该如何学习它，与Linear Algebra 1 相比，Linear Algebra 2 则进一步研究抽象向量空间、线性映射及其结构性质。</p><p>所以，本节课也会更难，我一度都要在polynomial和space里沉沦了。</p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/coverLADR4e.png" alt="img" style="zoom: 25%;" /><hr><pre class="mermaid">flowchart TB    A["Linear Algebra 2"]    A --> W1["Vector space"]    A --> W2["Linear map"]    A --> W3["Linear operator"]    A --> W4["Inner Product space"]    A --> W5["Advanced topics"]   linkStyle default interpolate linear       click W1 href "/linear-algebra-2/vector-spaces/"    click W2 href "/linear-algebra-2/linear-maps/"    click W3 href "/linear-algebra-2/linear-operators/"    click W4 href "/linear-algebra-2/inner-product-spaces/"    click W5 href "/linear-algebra-2/advanced-topics/"</pre>]]></content>
+        <content type="html"><![CDATA[<p>本节课基于Axler的《Linear Algebra Done Right》，主要研究进阶一点的线性代数。</p><p>线性代数其实是一个特殊知识群，你可以自由地规划该如何学习它，与Linear Algebra 1 相比，Linear Algebra 2 则进一步研究抽象向量空间、线性映射及其结构性质。</p><p>所以，本节课也会更难，我一度都要在polynomial和space里沉沦了。</p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/coverLADR4e.png" alt="img" style="zoom: 25%;" /><hr><pre class="mermaid">flowchart TB    A["Linear Algebra 2"]    A --> W1["Vector space"]    A --> W2["Linear map"]    A --> W3["Polynomials"]    A --> W4["Eigenvalues and Eigenvectors"]    A --> W5["Inner Product Spaces and Operators"]    A --> W6["Advanced Operator Theory"]    A --> W7["Multilinear Algebra and Determinants"]   linkStyle default interpolate linear       click W1 href "/linear-algebra-2/vector-spaces/"    click W2 href "/linear-algebra-2/linear-maps/"    click W3 href "/linear-algebra-2/polynomials/"    click W4 href "/linear-algebra-2/eigenvalues-and-eigenvectors/"    click W5 href "/linear-algebra-2/inner-product-spaces/"    click W6 href "/linear-algebra-2/advanced-topics/"    click W7 href "/linear-algebra-2/Multilinear-Algebra-and-Determinants/"</pre>]]></content>
       
       
       <categories>
@@ -7002,9 +7027,9 @@
       
         <tags>
             
-            <tag> 琉璃的宝石 </tag>
-            
             <tag> 喜好与就业 </tag>
+            
+            <tag> 琉璃的宝石 </tag>
             
             <tag> 科普番 </tag>
             
@@ -7312,9 +7337,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 罢工 </tag>
-            
             <tag> 琉璃的宝石 </tag>
+            
+            <tag> 罢工 </tag>
             
         </tags>
       
@@ -7341,9 +7366,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> 琉璃的宝石 </tag>
-            
             <tag> 喜好与就业 </tag>
+            
+            <tag> 琉璃的宝石 </tag>
             
         </tags>
       
