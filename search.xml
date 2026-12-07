@@ -4,6 +4,31 @@
   
     
     <entry>
+      <title>高效学习，丝之歌</title>
+      <link href="/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/"/>
+      <url>/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/</url>
+      
+        <content type="html"><![CDATA[<p>今天是周一，我不知道为什么，我早上一起来，处理完事情，就直接开始写La2的复习，直接写了4.5个页面，真的是进度如神速，我明天加后天估计就全写完了。</p><p>然后我晚上玩了一会丝之歌，锻炼锻炼反应能力。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 日记 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 日记 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>North Berwick</title>
       <link href="/2026/12/07/North%20Berwick/"/>
       <url>/2026/12/07/North%20Berwick/</url>
@@ -71,7 +96,7 @@
       <link href="/2026/12/05/Linear%20Algebra%202/"/>
       <url>/2026/12/05/Linear%20Algebra%202/</url>
       
-        <content type="html"><![CDATA[<p>本节课基于Axler的《Linear Algebra Done Right》，主要研究进阶一点的线性代数。</p><p>线性代数其实是一个特殊知识群，你可以自由地规划该如何学习它，与Linear Algebra 1 相比，Linear Algebra 2 则进一步研究抽象向量空间、线性映射及其结构性质。</p><p>所以，本节课也会更难，我一度都要在polynomial和space里沉沦了。</p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/coverLADR4e.png" alt="img" style="zoom: 25%;" /><hr><pre class="mermaid">flowchart TB    A["Linear Algebra 2"]    A --> W1["Vector space"]    A --> W2["Linear map"]    A --> W3["Polynomials"]    A --> W4["Eigenvalues and Eigenvectors"]    A --> W5["Inner Product Spaces and Operators"]    A --> W6["Advanced Operator Theory"]    A --> W7["Multilinear Algebra and Determinants"]   linkStyle default interpolate linear       click W1 href "/linear-algebra-2/vector-spaces/"    click W2 href "/linear-algebra-2/linear-maps/"    click W3 href "/linear-algebra-2/polynomials/"    click W4 href "/linear-algebra-2/eigenvalues-and-eigenvectors/"    click W5 href "/linear-algebra-2/inner-product-spaces/"    click W6 href "/linear-algebra-2/advanced-topics/"    click W7 href "/linear-algebra-2/Multilinear-Algebra-and-Determinants/"</pre>]]></content>
+        <content type="html"><![CDATA[<p>本节课基于Axler的《Linear Algebra Done Right》，主要研究进阶一点的线性代数。</p><p>线性代数其实是一个特殊知识群，你可以自由地规划该如何学习它，与Linear Algebra 1 相比，Linear Algebra 2 则进一步研究抽象向量空间、线性映射及其结构性质。</p><p>所以，本节课也会更难，我一度都要在polynomial和space里沉沦了。</p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/coverLADR4e.png" alt="img" style="zoom: 25%;" /><hr><pre class="mermaid">flowchart TB    A["Linear Algebra 2"]    A --> W1["Vector space"]    A --> W2["Finite-Diamensional Vector space"]    A --> W3["Linear map"]    A --> W4["Polynomials"]    A --> W5["Eigenvalues and Eigenvectors"]    A --> W6["Inner Product Spaces"]    A --> W7["Operator on Inner Product Sapce"]    A --> W8["Operator on Vector Sapce"]    A --> W9["Multilinear Algebra and Determinants"]   linkStyle default interpolate linear       click W1 href "/linear-algebra-2/vector-spaces/"    click W2 href "/linear-algebra-2/finitevs/"    click W3 href "/linear-algebra-2/linear-maps/"    click W4 href "/linear-algebra-2/polynomials/"    click W5 href "/linear-algebra-2/eigenvalues-and-eigenvectors/"    click W6 href "/linear-algebra-2/inner-product-spaces/"    click W7 href "/linear-algebra-2/operatoroips/"    click W8 href "/linear-algebra-2/operatorocvs/"    click W9 href "/linear-algebra-2/Multilinear-Algebra-and-Determinants/"</pre>]]></content>
       
       
       <categories>
@@ -5589,9 +5614,9 @@
             
             <tag> 日记 </tag>
             
-            <tag> galgame </tag>
-            
             <tag> LPL </tag>
+            
+            <tag> galgame </tag>
             
             <tag> 行程规划 </tag>
             
