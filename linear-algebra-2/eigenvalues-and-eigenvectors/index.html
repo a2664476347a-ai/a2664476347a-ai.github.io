@@ -1,0 +1,816 @@
+<!DOCTYPE html><html lang="cn" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>私家菜的个人博客 | 私家菜的个人博客</title><meta name="author" content="Joey"><meta name="copyright" content="Joey"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="title：Eigenvalue and Eigenvector date:2026-12-07Eigenvalue and Eigenvector经典的特征值特征向量，似乎线性代数就离不开这个。 在这里我们需要通过Polunomial，Mtrices甚至Commuting Operator来找特质值。 mindmap   root((Chapter 5Eigenvalues and Eigen">
+<meta property="og:type" content="website">
+<meta property="og:title" content="私家菜的个人博客">
+<meta property="og:url" content="https://a2664476347a-ai.github.io/linear-algebra-2/eigenvalues-and-eigenvectors/index.html">
+<meta property="og:site_name" content="私家菜的个人博客">
+<meta property="og:description" content="title：Eigenvalue and Eigenvector date:2026-12-07Eigenvalue and Eigenvector经典的特征值特征向量，似乎线性代数就离不开这个。 在这里我们需要通过Polunomial，Mtrices甚至Commuting Operator来找特质值。 mindmap   root((Chapter 5Eigenvalues and Eigen">
+<meta property="og:locale">
+<meta property="og:image" content="https://a2664476347a-ai.github.io/img/important/avatar.jpg">
+<meta property="article:published_time" content="2026-12-09T22:15:26.528Z">
+<meta property="article:modified_time" content="2026-12-09T22:15:26.528Z">
+<meta property="article:author" content="Joey">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://a2664476347a-ai.github.io/img/important/avatar.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://a2664476347a-ai.github.io/linear-algebra-2/eigenvalues-and-eigenvectors/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//www.clarity.ms"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="google-site-verification" content="-SA3Essa91Y2Ep02I_lVO46k18Im4ofqJesBiGXFTVA"/><meta name="msvalidate.01" content="C5E544DDD197A5A1F65FF3CC2EAA5B30"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-K3J40ZJ1S7"></script><script>window.dataLayer = window.dataLayer || []
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date())
+gtag('config', 'G-K3J40ZJ1S7')
+btf.addGlobalFn('pjaxComplete', () => {
+  gtag('config', 'G-K3J40ZJ1S7', {'page_path': window.location.pathname})
+}, 'google_analytics')
+</script><script>(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "w4agonpixo");
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":3,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-right"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '私家菜的个人博客',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">357</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">12</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 学习</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/analyse/"><i class="fa-fw fas fa-square-root-alt"></i><span> 数学分析</span></a></li><li><a class="site-page child" href="/categories/linear-algebra/"><i class="fa-fw fas fa-th"></i><span> 线性代数</span></a></li><li><a class="site-page child" href="/categories/philosophy/"><i class="fa-fw fas fa-brain"></i><span> 理论哲学</span></a></li><li><a class="site-page child" href="/categories/practical-philosophy/"><i class="fa-fw fas fa-book-reader"></i><span> 实践哲学</span></a></li><li><a class="site-page child" href="/2026/09/28/%E5%AF%BC%E8%88%AA/"><i class="fa-fw fas fa-pencil-alt"></i><span> 笔记</span></a></li><li><a class="site-page child" href="/categories/other/"><i class="fa-fw fas fa-folder"></i><span> 其他</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图集</span></a></div><div class="menus_item"><a class="site-page" href="/map/"><i class="fa-fw fas fa-plane"></i><span> 旅行</span></a></div><div class="menus_item"><span class="site-page group"><span> 兴趣</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/rankings/"><i class="fa-fw fas fa-trophy"></i><span> 排行榜</span></a></li><li><a class="site-page child" href="/categories/anime/"><i class="fa-fw fas fa-tv"></i><span> 动漫</span></a></li><li><a class="site-page child" href="/categories/game/"><i class="fa-fw fas fa-gamepad"></i><span> 游戏</span></a></li><li><a class="site-page child" href="/categories/film/"><i class="fa-fw fas fa-film"></i><span> 影视</span></a></li><li><a class="site-page child" href="/categories/reading/"><i class="fa-fw fas fa-book-open"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E6%97%A5%E8%AE%B0/"><i class="fa-fw fas fa-pen"></i><span> 日记</span></a></li><li><a class="site-page child" href="/categories/%E6%9D%82%E8%B0%88/"><i class="fa-fw fas fa-comment"></i><span> 杂谈</span></a></li></ul></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/img/important/index.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">私家菜的个人博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 学习</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/analyse/"><i class="fa-fw fas fa-square-root-alt"></i><span> 数学分析</span></a></li><li><a class="site-page child" href="/categories/linear-algebra/"><i class="fa-fw fas fa-th"></i><span> 线性代数</span></a></li><li><a class="site-page child" href="/categories/philosophy/"><i class="fa-fw fas fa-brain"></i><span> 理论哲学</span></a></li><li><a class="site-page child" href="/categories/practical-philosophy/"><i class="fa-fw fas fa-book-reader"></i><span> 实践哲学</span></a></li><li><a class="site-page child" href="/2026/09/28/%E5%AF%BC%E8%88%AA/"><i class="fa-fw fas fa-pencil-alt"></i><span> 笔记</span></a></li><li><a class="site-page child" href="/categories/other/"><i class="fa-fw fas fa-folder"></i><span> 其他</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图集</span></a></div><div class="menus_item"><a class="site-page" href="/map/"><i class="fa-fw fas fa-plane"></i><span> 旅行</span></a></div><div class="menus_item"><span class="site-page group"><span> 兴趣</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/rankings/"><i class="fa-fw fas fa-trophy"></i><span> 排行榜</span></a></li><li><a class="site-page child" href="/categories/anime/"><i class="fa-fw fas fa-tv"></i><span> 动漫</span></a></li><li><a class="site-page child" href="/categories/game/"><i class="fa-fw fas fa-gamepad"></i><span> 游戏</span></a></li><li><a class="site-page child" href="/categories/film/"><i class="fa-fw fas fa-film"></i><span> 影视</span></a></li><li><a class="site-page child" href="/categories/reading/"><i class="fa-fw fas fa-book-open"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E6%97%A5%E8%AE%B0/"><i class="fa-fw fas fa-pen"></i><span> 日记</span></a></li><li><a class="site-page child" href="/categories/%E6%9D%82%E8%B0%88/"><i class="fa-fw fas fa-comment"></i><span> 杂谈</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><hr>
+<h2 id="title：Eigenvalue-and-Eigenvectordate-2026-12-07"><a href="#title：Eigenvalue-and-Eigenvectordate-2026-12-07" class="headerlink" title="title：Eigenvalue and Eigenvector
+date:2026-12-07"></a>title：Eigenvalue and Eigenvector
+date:2026-12-07</h2><h1 id="Eigenvalue-and-Eigenvector"><a href="#Eigenvalue-and-Eigenvector" class="headerlink" title="Eigenvalue and Eigenvector"></a>Eigenvalue and Eigenvector</h1><p>经典的特征值特征向量，似乎线性代数就离不开这个。</p>
+<p>在这里我们需要通过Polunomial，Mtrices甚至Commuting Operator来找特质值。</p>
+<pre class="mermaid">mindmap
+  root((Chapter 5<br/>Eigenvalues and Eigenvectors))
+    5A Invariant Subspaces
+      Operators
+      Eigenvalues
+      Eigenvectors
+      Invariant Subspaces
+      Polynomials Applied to Operators
+    5B The Minimal Polynomial
+      Existence of Eigenvalues
+      Minimal Polynomial
+      Real and Complex Vector Spaces
+    5C Upper-Triangular Matrices
+      Upper-Triangular Operators
+      Matrix Representation
+    5D Diagonalizable Operators
+      Diagonal Matrices
+      Diagonalizability
+      Characterization
+    5E Commuting Operators
+      Commuting Operators
+      Simultaneous Diagonalization</pre>
+
+<hr>
+<h2 id="Eigenvalues-and-Eigenvectors"><a href="#Eigenvalues-and-Eigenvectors" class="headerlink" title="Eigenvalues and Eigenvectors"></a>Eigenvalues and Eigenvectors</h2><h3 id="Operator"><a href="#Operator" class="headerlink" title="Operator"></a>Operator</h3><p>我们需要先引入Operator的概念，</p>
+<p>一个从 vector space 映射到自身的 linear map，称为 <strong>operator</strong>。</p>
+<p>$ \boxed{T:V\to V} $</p>
+<h3 id="Definition"><a href="#Definition" class="headerlink" title="Definition"></a>Definition</h3><p>设 (T\in\mathcal{L}(V))，如果存在一个非零向量 (v\in V)，使得：</p>
+<p>$ Tv&#x3D;\lambda v $ ， (v\neq 0)</p>
+<p>那么，标量 (\lambda\in\mathbb F) 称为线性算子 (T) 的 <strong>eigenvalue（特征值）</strong>。</p>
+<p>满足上述等式的非零向量 (v) 称为对应于 (\lambda) 的 <strong>eigenvector（特征向量）</strong>。</p>
+<p>也就是把任意矩阵对于特定向量的作用简化成一个scalar。</p>
+<h3 id="Theorem"><a href="#Theorem" class="headerlink" title="Theorem"></a>Theorem</h3><p>根据特征值的定义：</p>
+<p>$ Tv&#x3D;\lambda v $</p>
+<p>移项可以得到：</p>
+<p>$ (T-\lambda I)v&#x3D;0 $</p>
+<p>因为特征向量必须满足 (v\neq 0)，所以：</p>
+<p>$ \boxed{ \lambda\text{ 是 }T\text{ 的特征值} \iff T-\lambda I\text{ 不是单射} } $</p>
+<p>也就是说在有$\lambda$的情况下，存在v不是0，但是$（T-\lambda I）v$是0的情况，也就不满足单射的条件。</p>
+<h3 id="Eigenspace"><a href="#Eigenspace" class="headerlink" title="Eigenspace"></a>Eigenspace</h3><p>设 (\lambda) 是线性算子 (T) 的一个特征值。</p>
+<p>所有满足以下条件的向量：</p>
+<p>$ Tv&#x3D;\lambda v $</p>
+<p>构成的集合称为对应于 (\lambda) 的 <strong>eigenspace（特征子空间）</strong></p>
+<p>$ \boxed{E(\lambda,T)&#x3D;\operatorname{null}(T-\lambda I)} $</p>
+<blockquote>
+<p>注意，eigenspace 包含零向量，但 eigenvector 不包含零向量。</p>
+</blockquote>
+<p><strong>example</strong></p>
+<p>$ T(x,y,z)&#x3D;(2x,2y,3z) $</p>
+<p>我们先寻找特征值为 (2) 的 eigenspace。</p>
+<p>根据定义：</p>
+<p>$ T(x,y,z)&#x3D;2(x,y,z) $</p>
+<p>$ (2x,2y,3z)&#x3D;(2x,2y,2z) $</p>
+<p>得到：</p>
+<p>$ z&#x3D;0 $</p>
+<p>$ \boxed{ E(2,T)&#x3D;{(x,y,0):x,y\in\mathbb F} } $</p>
+<p>这是一个二维子空间,其一组 basis 为：</p>
+<p>$ {(1,0,0),(0,1,0)} $</p>
+<p>因此：$ \dim E(2,T)&#x3D;2 $</p>
+<hr>
+<h2 id="Invariant-Subspaces"><a href="#Invariant-Subspaces" class="headerlink" title="Invariant Subspaces"></a>Invariant Subspaces</h2><h3 id="Invariant-Subspace"><a href="#Invariant-Subspace" class="headerlink" title="Invariant Subspace"></a>Invariant Subspace</h3><p>$ T\in\mathcal L(V) $</p>
+<p>如果 (U) 是 (V) 的一个 subspace，并且满足：</p>
+<p>$ \boxed{Tu\in U\quad\text{for every }u\in U} $</p>
+<p>那么称 (U) 是 <strong>invariant under</strong> (T) 的 subspace。</p>
+<h3 id="With-direct-sum"><a href="#With-direct-sum" class="headerlink" title="With direct sum"></a>With direct sum</h3><p>$ V&#x3D;U_1\oplus U_2 $</p>
+<p>其中 (U_1,U_2) 都是 (T) 的 invariant subspaces。</p>
+<p>根据直和的定义，每个 (v\in V) 都可以唯一表示为：</p>
+<p>$ v&#x3D;u_1+u_2 $, $ u_1\in U_1, u_2\in U_2 $</p>
+<p>由于两个子空间都是 invariant subspaces：</p>
+<p>$ Tu_1\in U_1,\qquad Tu_2\in U_2 $</p>
+<p>$ Tv&#x3D;T(u_1+u_2)&#x3D;Tu_1+Tu_2 $</p>
+<p>从矩阵角度看由于两个子空间都是 invariant subspaces，算子 (T) 在这组 basis 下的矩阵具有以下形式：</p>
+<p>$ \boxed{ \mathcal M(T)&#x3D; \begin{pmatrix} A&amp;0\ 0&amp;B \end{pmatrix} } $</p>
+<ul>
+<li>(A) 表示 (T) 在 (U_1) 上的作用。</li>
+<li>(B) 表示 (T) 在 (U_2) 上的作用。</li>
+<li>两个零矩阵表示两个子空间之间没有相互转换</li>
+</ul>
+<h3 id="With-polynomial"><a href="#With-polynomial" class="headerlink" title="With polynomial"></a>With polynomial</h3><p>Suppose (T\in\mathcal L(V))，且 (p\in\mathcal P(\mathbf F)) 是一个多项式：</p>
+<p>$ p(z)&#x3D;a_0+a_1z+a_2z^2+\cdots+a_mz^m $</p>
+<p>那么，定义：</p>
+<p>$ \boxed{p(T)&#x3D;a_0I+a_1T+a_2T^2+\cdots+a_mT^m} $</p>
+<p>这里有几个要点：</p>
+<ol>
+<li>(T) 是一个 operator，即 (T:V\to V)。</li>
+<li>(p(z)) 是一个多项式，系数 (a_i) 属于 (\mathbf F)。</li>
+<li>(p(T)) 仍然是一个作用在 (V) 上的 operator。</li>
+</ol>
+<hr>
+<h2 id="The-Minimal-Polynomial"><a href="#The-Minimal-Polynomial" class="headerlink" title="The Minimal Polynomial"></a>The Minimal Polynomial</h2><h3 id="Existence-of-Eigenvalues！！！"><a href="#Existence-of-Eigenvalues！！！" class="headerlink" title="Existence of Eigenvalues！！！"></a>Existence of Eigenvalues！！！</h3><p>如果 (V) 是一个非零、有限维的<strong>复数向量</strong>空间，那么任意一个$ T\in\mathcal L(V) $都至少有一个 eigenvalue。</p>
+<p>也就是$\lambda$一定在复数下有解。</p>
+<h3 id="Monic-Polynomial"><a href="#Monic-Polynomial" class="headerlink" title="Monic Polynomial"></a>Monic Polynomial</h3><p>一个 monic polynomial 的<strong>最高次项的系数必须是 1</strong>。</p>
+<p>例如：$ p(z)&#x3D;2+9z^2+z^7 $</p>
+<p>基本上所有polynomial都可以变成这个形式，只要每一个系数除以最高项系数就可以了（如下）。</p>
+<h3 id="Existence-Uniqueness-and-Degree-of-Minimal-Polynomial"><a href="#Existence-Uniqueness-and-Degree-of-Minimal-Polynomial" class="headerlink" title="Existence, Uniqueness, and Degree of Minimal Polynomial"></a>Existence, Uniqueness, and Degree of Minimal Polynomial</h3><p>Suppose (V) is finite-dimensional and (T\in\mathcal L(V)).</p>
+<p>那么，存在唯一一个 monic polynomial (p)，满足：</p>
+<p>$ \boxed{p(T)&#x3D;0} $</p>
+<p>并且它具有以下性质：</p>
+<ol>
+<li>(p) 的次数在所有满足 (p(T)&#x3D;0) 的 monic polynomials 中最小。</li>
+<li>这样的 (p) 是唯一的。</li>
+<li>它的次数满足：$ \boxed{\deg p\leq \dim V} $</li>
+</ol>
+<h3 id="Minimal-Polynomial！！"><a href="#Minimal-Polynomial！！" class="headerlink" title="Minimal Polynomial！！"></a>Minimal Polynomial！！</h3><p>Suppose (V) is finite-dimensional and (T\in\mathcal L(V)).</p>
+<p>The minimal polynomial of (T) 是唯一 monic polynomial (p\in\mathcal P(\mathbf F)) of 最小的 degree$ \boxed{p(T)&#x3D;0} $</p>
+<p>Minimal polynomial就是找一个次数最小的，且可以等于零的情况下有解的Monic Polynomial。</p>
+<h3 id="Eigenvalues-Are-the-Zeros-of-the-Minimal-Polynomial"><a href="#Eigenvalues-Are-the-Zeros-of-the-Minimal-Polynomial" class="headerlink" title="Eigenvalues Are the Zeros of the Minimal Polynomial"></a>Eigenvalues Are the Zeros of the Minimal Polynomial</h3><p><strong>(a) Minimal polynomial 的 zeros 就是 eigenvalues。</strong></p>
+<p>$ \boxed{\lambda\text{ is an eigenvalue of }T \iff p(\lambda)&#x3D;0} $</p>
+<p>这里 (p) 是 (T) 的 minimal polynomial。</p>
+<p><strong>(b) 如果</strong> (V) <strong>是复数向量空间</strong></p>
+<p>那么 minimal polynomial 可以写成：</p>
+<p>$ \boxed{p(z)&#x3D;(z-\lambda_1)\cdots(z-\lambda_m)} $</p>
+<p>其中 (\lambda_1,\ldots,\lambda_m) 是 (T) 的全部 eigenvalues，允许重复。</p>
+<p><strong>(c)除了 minimal polynomial 以外，还有哪些多项式满足</strong> (q(T)&#x3D;0)<strong>？</strong></p>
+<p>$ \boxed{ q(T)&#x3D;0 \iff q(z)&#x3D;p(z)s(z) } $</p>
+<p>也就是p(z)的倍数。</p>
+<h3 id="T-Not-Invertible-iff-Constant-Term-of-Minimal-Polynomial-Is-0"><a href="#T-Not-Invertible-iff-Constant-Term-of-Minimal-Polynomial-Is-0" class="headerlink" title="(T) Not Invertible iff Constant Term of Minimal Polynomial Is 0"></a>(T) Not Invertible iff Constant Term of Minimal Polynomial Is 0</h3><p>这一个结论很实用：</p>
+<p>$ \boxed{ T\text{ is not invertible} \iff m_T(0)&#x3D;0 } $</p>
+<p>因为多项式的 constant term（常数项）就是 (m_T(0))</p>
+<hr>
+<h2 id="Upper-Triangular-Matrices"><a href="#Upper-Triangular-Matrices" class="headerlink" title="Upper-Triangular Matrices"></a>Upper-Triangular Matrices</h2><h3 id="Definition-1"><a href="#Definition-1" class="headerlink" title="Definition"></a>Definition</h3><p>**Diagonal（主对角线）**就是从左上角到右下角的元素。</p>
+<p>如果一个 square matrix 的主对角线以下所有元素都是 0，那么它就是 <strong>upper-triangular matrix（上三角矩阵）</strong>。</p>
+<p>$$ \begin{pmatrix} \lambda_1&amp;<em>&amp;</em>&amp;<em>\ 0&amp;\lambda_2&amp;</em>&amp;<em>\ 0&amp;0&amp;\ddots&amp;</em>\ 0&amp;0&amp;0&amp;\lambda_n \end{pmatrix} $$</p>
+<h3 id="Conditions-for-Upper-Triangular-Matrix"><a href="#Conditions-for-Upper-Triangular-Matrix" class="headerlink" title="Conditions for Upper-Triangular Matrix"></a>Conditions for Upper-Triangular Matrix</h3><p>假设 (v_1,\ldots,v_n) 是 (V) 的一组 basis，那么下面三个条件等价：</p>
+<p><strong>(a)</strong> (T) 关于这组 basis 的矩阵是 upper triangular。</p>
+<p><strong>(b)</strong> 对每一个 (k&#x3D;1,\ldots,n)，子空间 $ \operatorname{span}(v_1,\ldots,v_k) $ 都是 (T)-invariant。</p>
+<p><strong>(c)</strong> 对每一个 (k&#x3D;1,\ldots,n)：$ Tv_k\in\operatorname{span}(v_1,\ldots,v_k) $</p>
+<p>这三条都是在说：该矩阵只在invariant subspace里，也就是λv。</p>
+<h3 id="Determination-of-Eigenvalues-from-Upper-Triangular-Matrix"><a href="#Determination-of-Eigenvalues-from-Upper-Triangular-Matrix" class="headerlink" title="Determination of Eigenvalues from Upper-Triangular Matrix"></a>Determination of Eigenvalues from Upper-Triangular Matrix</h3><p>如果 (T) 关于某组 basis 的矩阵是 upper triangular，那么 (T) 的 eigenvalues 恰好就是矩阵主对角线上的元素。</p>
+<p>$ \boxed{\lambda_1,\lambda_2,\ldots,\lambda_n} $</p>
+<h3 id="Necessary-and-Sufficient-Condition-to-Have-an-Upper-Triangular-Matrix"><a href="#Necessary-and-Sufficient-Condition-to-Have-an-Upper-Triangular-Matrix" class="headerlink" title="Necessary and Sufficient Condition to Have an Upper-Triangular Matrix"></a>Necessary and Sufficient Condition to Have an Upper-Triangular Matrix</h3><p>假设 (V) 是有限维向量空间，(T\in\mathcal L(V))。</p>
+<p>$ \boxed{ T\text{ 有 upper-triangular matrix} \iff m_T(z)&#x3D;(z-\lambda_1)\cdots(z-\lambda_m) } $</p>
+<p>其中所有 (\lambda_i) 都必须属于底层数域 (\mathbb F)。</p>
+<hr>
+<h2 id="Diagonalizable-Operators"><a href="#Diagonalizable-Operators" class="headerlink" title="Diagonalizable Operators"></a>Diagonalizable Operators</h2><h3 id="Definition-2"><a href="#Definition-2" class="headerlink" title="Definition"></a>Definition</h3><p>如果一个 square matrix 除了主对角线以外，其他位置全部为零，那么它就是 diagonal matrix。</p>
+<p>$ A&#x3D; \begin{pmatrix} 8&amp;0&amp;0\ 0&amp;5&amp;0\ 0&amp;0&amp;5 \end{pmatrix} $</p>
+<p>同时它也满足Upper-triangular的特性，因为它对角线下的都是零。</p>
+<h3 id="Conditions-Equivalent-to-Diagonalizability"><a href="#Conditions-Equivalent-to-Diagonalizability" class="headerlink" title="Conditions Equivalent to Diagonalizability"></a>Conditions Equivalent to Diagonalizability</h3><p>假设 (V) 是有限维向量空间，(T\in\mathcal L(V))，并且：</p>
+<p>$ \lambda_1,\ldots,\lambda_m $</p>
+<p>是 (T) 所有 distinct eigenvalues（不同的特征值）。</p>
+<p>那么下面四个条件等价：</p>
+<p><strong>(a)</strong> (T) is diagonalizable。</p>
+<p><strong>(b)</strong> (V) 存在一组由 eigenvectors 组成的 basis。</p>
+<p><strong>(c)</strong> $ V&#x3D;E(\lambda_1,T)\oplus\cdots\oplus E(\lambda_m,T) $</p>
+<p><strong>(d)</strong> $ \boxed{ \dim V&#x3D;\sum_{k&#x3D;1}^{m}\dim E(\lambda_k,T) } $</p>
+<h3 id="Gershgorin-Disks（虽然我们不考，但是提一下比较好）"><a href="#Gershgorin-Disks（虽然我们不考，但是提一下比较好）" class="headerlink" title="Gershgorin Disks（虽然我们不考，但是提一下比较好）"></a>Gershgorin Disks（虽然我们不考，但是提一下比较好）</h3><p>它的用途是：通过矩阵的 entries，估计 eigenvalues 可能出现的位置。</p>
+<p>假设 (T\in\mathcal L(V))，选取一组 basis： $ v_1,\ldots,v_n $</p>
+<p>对应的 matrix 为：$ A&#x3D;(A_{j,k}) $</p>
+<p>对于每一行 (j)，定义一个 Gershgorin disk：</p>
+<p>$ \boxed{ \left{z\in\mathbb F: |z-A_{j,j}| \leq \sum_{\substack{k&#x3D;1\k\neq j}}^n |A_{j,k}| \right} } $</p>
+<p>这个公式可以拆成两个部分：</p>
+<ul>
+<li><strong>Center（圆心）</strong>：矩阵第 (j) 行的对角线元素 (A_{j,j})。</li>
+<li><strong>Radius（半径）</strong>：这一行其他元素的绝对值之和。</li>
+</ul>
+<p>如果是在复数域 (\mathbb C)，它就是一个复平面上的闭圆盘；如果是在实数域 (\mathbb R)，它就是一个闭区间。</p>
+<p><strong>举个例子：</strong></p>
+<p>假设：</p>
+<p>$ A&#x3D; \begin{pmatrix} 5&amp;1&amp;2\ 2&amp;8&amp;1\ 1&amp;1&amp;4 \end{pmatrix} $</p>
+<p>那么三个 Gershgorin disks 分别是：</p>
+<p>$ D_1:\quad |z-5|\leq |1|+|2|&#x3D;3 $</p>
+<p>$ D_2:\quad |z-8|\leq |2|+|1|&#x3D;3 $</p>
+<p>$ D_3:\quad |z-4|\leq |1|+|1|&#x3D;2 $</p>
+<p>也就是说，三个圆盘的圆心分别是 5、8、4，半径分别是 3、3、2。</p>
+<p><img src="https://raw.githubusercontent.com/a2664476347a-ai/blog-images/main/img/d7V-bYfv4xpqxrLH2nTla_Y1Th0MFtZCh9xxXEPMWZTkFSsQ0yn55d5glA02DAdNtEtVLoduw2F6Ql-cRfm2Lty21fx9jPucdysyj4-YKQh00GAO7S99WppAgseo0aghlcbhug_nJYGIbnQ-exfuPbe8xgMt-wDZiCIDigkQjTbO3jDWsqyC0ZTco8QgwBz_" alt="Gershgorin circle theorem | by Jonkorlipa | Medium" loading='lazy'></p>
+<hr>
+<h2 id="Commuting-Operators"><a href="#Commuting-Operators" class="headerlink" title="Commuting Operators"></a>Commuting Operators</h2><h3 id="Definition-3"><a href="#Definition-3" class="headerlink" title="Definition"></a>Definition</h3><p>两个作用在同一个 vector space 上的 operators (S,T) commute，当且仅当：</p>
+<p>$ \boxed{ST&#x3D;TS} $</p>
+<p>两个相同大小的 square matrices (A,B) commute，当且仅当：</p>
+<p>$ \boxed{AB&#x3D;BA} $</p>
+<h3 id="With-diagonalizable"><a href="#With-diagonalizable" class="headerlink" title="With diagonalizable"></a>With diagonalizable</h3><p>两个 diagonalizable operators 在同一组 basis 下都具有 diagonal matrices，当且仅当它们 commute。</p>
+<p>$ \boxed{ \begin{aligned} &amp;S,T\text{ are simultaneously diagonalizable}\ &amp;\iff ST&#x3D;TS \end{aligned} } $</p>
+</div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Joey</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">357</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a></div><div class="follow-links segmented"> <a href="https://github.com/a2664476347a-ai" target="_blank"><i class="fab fa-github"></i>GitHub</a><a href="https://space.bilibili.com/59101931?spm_id_from=333.1007.0.0" target="_blank"><i class="fas fa-tv"></i>Bilibili</a><a href="mailto:a2664476347@gmail.com"><i class="fas fa-envelope"></i>Gmail</a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/09/%E7%BD%91%E9%A1%B5%E9%83%A8%E5%88%86%E5%AE%8C%E6%88%90%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C%E8%BF%9B%E5%B1%95%E9%A3%9E%E9%80%9F/" title="网页部分完成，丝之歌进展飞速">网页部分完成，丝之歌进展飞速</a><time datetime="2026-12-09T22:05:41.000Z" title="Created 2026-12-09 22:05:41">2026-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/%E5%A4%8D%E4%B9%A0%EF%BC%8C%E9%87%8D%E5%A4%8D%E7%9A%84%E7%94%9F%E6%B4%BB/" title="复习，重复的生活">复习，重复的生活</a><time datetime="2026-12-08T20:37:17.000Z" title="Created 2026-12-08 20:37:17">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/" title="高效学习，丝之歌">高效学习，丝之歌</a><time datetime="2026-12-07T20:39:58.000Z" title="Created 2026-12-07 20:39:58">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/North%20Berwick/" title="North Berwick">North Berwick</a><time datetime="2026-12-07T09:13:16.000Z" title="Created 2026-12-07 09:13:16">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/" title="丝之歌，North Berwick">丝之歌，North Berwick</a><time datetime="2026-12-06T23:31:31.000Z" title="Created 2026-12-06 23:31:31">2026-12-06</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E9%97%B2%E6%9D%A5%E6%97%A0%E4%BA%8B/" style="font-size: 1.41em; color: #99a5b7">闲来无事</a> <a href="/tags/%E5%8E%86%E5%8F%B2/" style="font-size: 1.32em; color: #99a2ae">历史</a> <a href="/tags/%E5%B0%BC%E9%87%87/" style="font-size: 1.1em; color: #999">尼采</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E5%AE%89%E6%8E%92/" style="font-size: 1.23em; color: #999ea6">行程安排</a> <a href="/tags/%E5%96%9C%E5%A5%BD%E4%B8%8E%E5%B0%B1%E4%B8%9A/" style="font-size: 1.19em; color: #999da1">喜好与就业</a> <a href="/tags/%E5%93%88%E4%BC%AF%EF%BC%88%E5%BE%B7%E5%9B%BD%E7%8A%B9%E5%A4%AA%E8%A3%94%E5%8C%96%E5%AD%A6%E5%AE%B6%EF%BC%89/" style="font-size: 1.1em; color: #999">哈伯（德国犹太裔化学家）</a> <a href="/tags/%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6/" style="font-size: 1.1em; color: #999">爱因斯坦</a> <a href="/tags/%E8%B6%B3%E7%90%83/" style="font-size: 1.28em; color: #99a0aa">足球</a> <a href="/tags/%E7%88%B1%E4%B8%81%E5%A0%A1%E7%94%9F%E6%B4%BB/" style="font-size: 1.41em; color: #99a5b7">爱丁堡生活</a> <a href="/tags/%E6%B8%B8%E6%88%8F/" style="font-size: 1.46em; color: #99a7bb">游戏</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%A7%84%E5%88%92/" style="font-size: 1.37em; color: #99a4b2">行程规划</a> <a href="/tags/%E9%92%A2%E9%93%81%E9%9B%84%E5%BF%834/" style="font-size: 1.1em; color: #999">钢铁雄心4</a> <a href="/tags/%E6%8E%A8%E7%90%86/" style="font-size: 1.1em; color: #999">推理</a> <a href="/tags/cs2/" style="font-size: 1.19em; color: #999da1">cs2</a> <a href="/tags/svd/" style="font-size: 1.1em; color: #999">svd</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 1.14em; color: #999b9d">读书</a> <a href="/tags/%E4%B8%AD%E4%B8%9C/" style="font-size: 1.14em; color: #999b9d">中东</a> <a href="/tags/LPL/" style="font-size: 1.28em; color: #99a0aa">LPL</a> <a href="/tags/%E6%B1%89%E5%AD%97%E7%BC%A9%E5%86%99/" style="font-size: 1.1em; color: #999">汉字缩写</a> <a href="/tags/SAOP/" style="font-size: 1.1em; color: #999">SAOP</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%AE%A1%E5%88%92/" style="font-size: 1.14em; color: #999b9d">行程计划</a> <a href="/tags/%E4%BB%BB%E5%A4%A9%E5%A0%82/" style="font-size: 1.14em; color: #999b9d">任天堂</a> <a href="/tags/%E5%8E%9F%E7%A5%9E/" style="font-size: 1.1em; color: #999">原神</a> <a href="/tags/%E7%94%B7%E5%A5%B3%E5%AF%B9%E7%AB%8B/" style="font-size: 1.19em; color: #999da1">男女对立</a> <a href="/tags/%E6%97%85%E8%A1%8C/" style="font-size: 1.1em; color: #999">旅行</a> <a href="/tags/%E7%BD%A2%E5%B7%A5/" style="font-size: 1.1em; color: #999">罢工</a> <a href="/tags/%E8%83%A1%E9%80%82/" style="font-size: 1.1em; color: #999">胡适</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 1.1em; color: #999">网站</a> <a href="/tags/%E6%97%A5%E8%AE%B0/" style="font-size: 1.5em; color: #99a9bf">日记</a> <a href="/tags/%E8%8A%82%E6%97%A5/" style="font-size: 1.14em; color: #999b9d">节日</a> <a href="/tags/%E9%80%BB%E8%BE%91%E5%AD%A6/" style="font-size: 1.14em; color: #999b9d">逻辑学</a> <a href="/tags/%E4%BA%92%E8%81%94%E7%BD%91%E8%88%86%E8%AE%BA/" style="font-size: 1.37em; color: #99a4b2">互联网舆论</a> <a href="/tags/%E4%BA%BA%E4%B8%8E%E6%9C%BA%E5%99%A8%E4%BA%BA/" style="font-size: 1.14em; color: #999b9d">人与机器人</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 1.1em; color: #999">考试</a> <a href="/tags/%E7%90%89%E7%92%83%E7%9A%84%E5%AE%9D%E7%9F%B3/" style="font-size: 1.19em; color: #999da1">琉璃的宝石</a> <a href="/tags/%E4%BA%9A%E6%89%98%E8%8E%89/" style="font-size: 1.14em; color: #999b9d">亚托莉</a> <a href="/tags/%E6%8B%89%E7%93%A6%E9%94%A1/" style="font-size: 1.1em; color: #999">拉瓦锡</a> <a href="/tags/%E6%AD%BB%E4%BA%A1/" style="font-size: 1.1em; color: #999">死亡</a> <a href="/tags/Pudding/" style="font-size: 1.19em; color: #999da1">Pudding</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" style="font-size: 1.1em; color: #999">线性代数</a></div></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">357</div></div><div class="webinfo-item"><div class="item-name">Total Word Count :</div><div class="item-count">142.8k</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-09T22:15:42.884Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Joey</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'ams',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'a2664476347a-ai/blog-comments',
+      'data-repo-id': 'R_kgDORkgtKg',
+      'data-category-id': 'DIC_kwDORkgtKs4C4LUQ',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script><script>
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'loose',
+  flowchart: { useMaxWidth: true }
+});
+</script>
+<script src="/js/random-tag-bg.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Search for Posts" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
