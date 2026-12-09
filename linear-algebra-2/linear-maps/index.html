@@ -7,7 +7,7 @@
 <meta property="og:locale">
 <meta property="og:image" content="https://a2664476347a-ai.github.io/img/important/avatar.jpg">
 <meta property="article:published_time" content="2026-12-05T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-07T15:59:22.366Z">
+<meta property="article:modified_time" content="2026-12-09T13:20:35.373Z">
 <meta property="article:author" content="Joey">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://a2664476347a-ai.github.io/img/important/avatar.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://a2664476347a-ai.github.io/linear-algebra-2/linear-maps/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//www.clarity.ms"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="google-site-verification" content="-SA3Essa91Y2Ep02I_lVO46k18Im4ofqJesBiGXFTVA"/><meta name="msvalidate.01" content="C5E544DDD197A5A1F65FF3CC2EAA5B30"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
@@ -191,63 +191,63 @@ btf.addGlobalFn('pjaxComplete', () => {
 <p>设 (V,W) 是同一个 field (\mathbb F) 上的 vector spaces。</p>
 <p>一个 function (T:V\to W) （也可以写成称为(\mathcal L(V,W))） <strong>linear map</strong>，当且仅当满足：</p>
 <p><strong>Additivity</strong></p>
-<p>[ T(u+v)&#x3D;Tu+Tv ]对所有 (u,v\in V) 成立。</p>
+<p>$ T(u+v)&#x3D;Tu+Tv $对所有 (u,v\in V) 成立。</p>
 <p><strong>Homogeneity</strong></p>
-<p>[ T(\lambda v)&#x3D;\lambda(Tv) ]对所有 (\lambda\in\mathbb F,\ v\in V) 成立。</p>
+<p>$ T(\lambda v)&#x3D;\lambda(Tv) $对所有 (\lambda\in\mathbb F,\ v\in V) 成立。</p>
 <p><strong>Product</strong></p>
-<p>[ \boxed{(ST)(u)&#x3D;S(Tu)} ]</p>
+<p>$ \boxed{(ST)(u)&#x3D;S(Tu)} $</p>
 <p><strong>Associativity（结合律）</strong></p>
-<p>[ (T_1T_2)T_3&#x3D;T_1(T_2T_3) ]</p>
+<p>$ (T_1T_2)T_3&#x3D;T_1(T_2T_3) $</p>
 <p><strong>Identity（恒等元）</strong></p>
-<p>[ TI&#x3D;IT&#x3D;T ]</p>
+<p>$ TI&#x3D;IT&#x3D;T $</p>
 <p><strong>Distributive Properties（分配律）</strong></p>
-<p>[ (S_1+S_2)T&#x3D;S_1T+S_2T ]</p>
-<p>[ S(T_1+T_2)&#x3D;ST_1+ST_2 ]</p>
+<p>$ (S_1+S_2)T&#x3D;S_1T+S_2T $</p>
+<p>$ S(T_1+T_2)&#x3D;ST_1+ST_2 $</p>
 <hr>
 <h2 id="Null-Spaces-and-Ranges"><a href="#Null-Spaces-and-Ranges" class="headerlink" title="Null Spaces and Ranges"></a>Null Spaces and Ranges</h2><p>本部分研究Vector在输入和输出的时候会发生什么。</p>
 <h3 id="Null-Space"><a href="#Null-Space" class="headerlink" title="Null Space"></a>Null Space</h3><p>设 (T\in\mathcal L(V,W))，定义：</p>
-<p>[ \boxed{\operatorname{null}T &#x3D;{v\in V:Tv&#x3D;0}} ]</p>
+<p>$ \boxed{\operatorname{null}T &#x3D;{v\in V:Tv&#x3D;0}} $</p>
 <p>也就是说，<strong>null space 是定义域</strong> (V) <strong>中所有被</strong> (T) <strong>映射到 zero 的 vectors 所组成的集合。</strong></p>
-<p>比如[ Tv&#x3D;0,\quad \forall v\in V ]</p>
-<p>那么：[ \operatorname{null}T&#x3D;V ]</p>
+<p>比如$ Tv&#x3D;0,\quad \forall v\in V $</p>
+<p>那么：$ \operatorname{null}T&#x3D;V $</p>
 <p><strong>Theorem3.13</strong></p>
 <p>设 (T\in\mathcal L(V,W))，那么：</p>
-<p>[ \boxed{\operatorname{null}T\text{ is a subspace of }V} ]</p>
+<p>$ \boxed{\operatorname{null}T\text{ is a subspace of }V} $</p>
 <p>也就是说，任何 linear map 的 null space 都是其 domain 的 subspace。</p>
 <p><strong>Theorem3.15</strong></p>
 <p>设 (T\in\mathcal L(V,W))，那么：</p>
-<p>[ \boxed{T\text{ is injective} \iff \operatorname{null}T&#x3D;{0}} ]</p>
+<p>$ \boxed{T\text{ is injective} \iff \operatorname{null}T&#x3D;{0}} $</p>
 <h3 id="Range"><a href="#Range" class="headerlink" title="Range"></a>Range</h3><p>设 (T\in\mathcal L(V,W))，定义：</p>
-<p>[ \boxed{\operatorname{range}T &#x3D;{Tv:v\in V}} ]</p>
+<p>$ \boxed{\operatorname{range}T &#x3D;{Tv:v\in V}} $</p>
 <p>也就是说，<strong>range 是所有可能的 outputs 所组成的集合</strong>。</p>
 <h3 id="Surjective"><a href="#Surjective" class="headerlink" title="Surjective"></a>Surjective</h3><p>设 (T:V\to W) 是一个 function。</p>
-<p>如果：[ \boxed{\operatorname{range}T&#x3D;W} ]</p>
+<p>如果：$ \boxed{\operatorname{range}T&#x3D;W} $</p>
 <p>那么 (T) 称为 <strong>surjective</strong>。</p>
 <h3 id="Fundamental-Theorem-of-Linear-Maps"><a href="#Fundamental-Theorem-of-Linear-Maps" class="headerlink" title="Fundamental Theorem of Linear Maps"></a>Fundamental Theorem of Linear Maps</h3><p>设 (V) 是 finite-dimensional，且 (T\in\mathcal L(V,W))。</p>
-<p>满足：[ \boxed{ \dim V &#x3D; \dim\operatorname{null}T + \dim\operatorname{range}T } ]</p>
+<p>满足：$ \boxed{ \dim V &#x3D; \dim\operatorname{null}T + \dim\operatorname{range}T } $</p>
 <hr>
 <h2 id="Invertibility-and-Isomorphisms"><a href="#Invertibility-and-Isomorphisms" class="headerlink" title="Invertibility and Isomorphisms"></a>Invertibility and Isomorphisms</h2><h3 id="Invertible-Inverse"><a href="#Invertible-Inverse" class="headerlink" title="Invertible, Inverse"></a>Invertible, Inverse</h3><p>设 (T\in\mathcal L(V,W))。如果存在一个 linear map (S\in\mathcal L(W,V))，使得：</p>
-<p>[ ST&#x3D;I_V,\qquad TS&#x3D;I_W ]</p>
+<p>$ ST&#x3D;I_V,\qquad TS&#x3D;I_W $</p>
 <p>那么 T 称为 <strong>invertible</strong>，而 S（$T^-1$) 称为 T 的 <strong>inverse</strong>。</p>
 <p><strong>Theorem3.63</strong></p>
-<p>[ \boxed{\text{Invertible}\iff \text{Injective}\land\text{Surjective}} ]</p>
+<p>$ \boxed{\text{Invertible}\iff \text{Injective}\land\text{Surjective}} $</p>
 <p><strong>Theorem3.65</strong></p>
-<p>设 V、W 都是 finite-dimensional vector spaces，且：[ \dim V&#x3D;\dim W ]</p>
-<p>那么：[ \boxed{ T\text{ invertible} \iff T\text{ injective} \iff T\text{ surjective} } ]</p>
+<p>设 V、W 都是 finite-dimensional vector spaces，且：$ \dim V&#x3D;\dim W $</p>
+<p>那么：$ \boxed{ T\text{ invertible} \iff T\text{ injective} \iff T\text{ surjective} } $</p>
 <h3 id="Isomorphic-Vector-Spaces"><a href="#Isomorphic-Vector-Spaces" class="headerlink" title="Isomorphic Vector Spaces"></a>Isomorphic Vector Spaces</h3><p><strong>Isomorphism</strong>：一个 invertible linear map，也就是T可逆。</p>
 <p><strong>Isomorphic</strong>：如果两个 vector spaces 之间存在 isomorphism，就称它们 isomorphic。</p>
-<p>记作：[ V\cong W ]</p>
+<p>记作：$ V\cong W $</p>
 <p><strong>Theorem3.70</strong></p>
 <p>对于同一个 field (\mathbb F) 上的两个 finite-dimensional vector spaces：</p>
-<p>[ \boxed{V\cong W\iff\dim V&#x3D;\dim W} ]</p>
+<p>$ \boxed{V\cong W\iff\dim V&#x3D;\dim W} $</p>
 <h3 id="Change-of-Basis"><a href="#Change-of-Basis" class="headerlink" title="Change of Basis"></a>Change of Basis</h3><p>设 (T\in\mathcal L(V))，且 (u_1,\ldots,u_n) 和 (v_1,\ldots,v_n) 是 V 的两组 basis。</p>
 <p>定义：</p>
-<p>[ A&#x3D;\mathcal M(T,(u_1,\ldots,u_n)) ]</p>
-<p>[ B&#x3D;\mathcal M(T,(v_1,\ldots,v_n)) ]</p>
+<p>$ A&#x3D;\mathcal M(T,(u_1,\ldots,u_n)) $</p>
+<p>$ B&#x3D;\mathcal M(T,(v_1,\ldots,v_n)) $</p>
 <p>以及：</p>
-<p>[ C&#x3D;\mathcal M(I,(u_1,\ldots,u_n),(v_1,\ldots,v_n)). ]</p>
+<p>$ C&#x3D;\mathcal M(I,(u_1,\ldots,u_n),(v_1,\ldots,v_n)). $</p>
 <p>那么：</p>
-<p>[ \boxed{A&#x3D;C^{-1}BC} ]</p>
+<p>$ \boxed{A&#x3D;C^{-1}BC} $</p>
 <p><strong>各个矩阵代表什么？</strong></p>
 <ul>
 <li>(A)：使用 basis (u) 时，T 的 matrix。</li>
@@ -258,67 +258,67 @@ btf.addGlobalFn('pjaxComplete', () => {
 <p>所以，改变 basis 并不会改变 linear map (T)，只会改变它的 matrix representation。</p>
 <hr>
 <h2 id="Quotients-of-Vector-Spaces"><a href="#Quotients-of-Vector-Spaces" class="headerlink" title="Quotients of Vector Spaces"></a>Quotients of Vector Spaces</h2><h3 id="Translate"><a href="#Translate" class="headerlink" title="Translate"></a>Translate</h3><p>对于 (v\in V)，以及 V 的一个 subset U：</p>
-<p>[ v+U ]</p>
+<p>$ v+U $</p>
 <p>称为 U 的一个 <strong>translate</strong>。</p>
 <p>简单来说，translate 就是将一个集合整体平移。</p>
 <h3 id="Quotient-Space"><a href="#Quotient-Space" class="headerlink" title="Quotient Space"></a>Quotient Space</h3><p>设 U 是 V 的一个 subspace。</p>
 <p>定义 quotient space：</p>
-<p>[ \boxed{V&#x2F;U&#x3D;{v+U:v\in V}} ]</p>
+<p>$ \boxed{V&#x2F;U&#x3D;{v+U:v\in V}} $</p>
 <p>也就是说，(V&#x2F;U) <strong>是由 U 的所有 translates 构成的集合。</strong></p>
 <p><strong>例子</strong></p>
 <p>如果 (U) 是 (\mathbb R^2) 中斜率为 2、经过原点的直线，那么：</p>
-<p>[ \mathbb R^2&#x2F;U ]是所有斜率为 2 的直线组成的集合。</p>
+<p>$ \mathbb R^2&#x2F;U $是所有斜率为 2 的直线组成的集合。</p>
 <h3 id="Quotient-Map"><a href="#Quotient-Map" class="headerlink" title="Quotient Map"></a>Quotient Map</h3><p>设 (U) 是 (V) 的 subspace。定义 <strong>quotient map</strong>：</p>
-<p>[ \pi:V\to V&#x2F;U ] and [ \boxed{\pi(v)&#x3D;v+U} ]</p>
+<p>$ \pi:V\to V&#x2F;U $ and $ \boxed{\pi(v)&#x3D;v+U} $</p>
 <p>也就是说，quotient map 将 (V) 中的每个 vector (v)，映射到 quotient space (V&#x2F;U) 中对应的 coset (v+U)。</p>
 <h3 id="Dimension-of-Quotient-Space"><a href="#Dimension-of-Quotient-Space" class="headerlink" title="Dimension of Quotient Space"></a>Dimension of Quotient Space</h3><p>设 (V) 是 finite-dimensional，且 (U) 是 (V) 的 subspace，则：</p>
-<p>[ \boxed{\dim(V&#x2F;U)&#x3D;\dim V-\dim U} ]</p>
+<p>$ \boxed{\dim(V&#x2F;U)&#x3D;\dim V-\dim U} $</p>
 <p>这个定理说明：从 (V) 中将 subspace (U) 所代表的方向“合并”后，quotient space 的 dimension 就减少了 (\dim U)。</p>
 <p><strong>Theorem3.107</strong></p>
 <p>设 (T\in\mathcal L(V,W))，则：</p>
-<p><strong>(a)</strong>[ \boxed{\widetilde T\circ\pi&#x3D;T} ]</p>
+<p><strong>(a)</strong>$ \boxed{\widetilde T\circ\pi&#x3D;T} $</p>
 <p>也就是先经过 quotient map (\pi)，再经过 (\widetilde T)，效果与直接使用 (T) 相同。</p>
 <p><strong>(b)</strong> (\widetilde T) 是 injective。</p>
-<p><strong>(c)</strong>[ \boxed{\operatorname{range}\widetilde T&#x3D;\operatorname{range}T} ]</p>
-<p><strong>(d)</strong>[ \boxed{V&#x2F;(\operatorname{null}T)\cong\operatorname{range}T} ]</p>
+<p><strong>(c)</strong>$ \boxed{\operatorname{range}\widetilde T&#x3D;\operatorname{range}T} $</p>
+<p><strong>(d)</strong>$ \boxed{V&#x2F;(\operatorname{null}T)\cong\operatorname{range}T} $</p>
 <hr>
 <h2 id="Duality"><a href="#Duality" class="headerlink" title="Duality"></a>Duality</h2><h3 id="Linear-Functional"><a href="#Linear-Functional" class="headerlink" title="Linear Functional"></a>Linear Functional</h3><p><strong>Linear functional</strong> 是一个从 vector space (V) 映射到 field (\mathbb F) 的 linear map。</p>
-<p>[ \boxed{\varphi\in\mathcal L(V,\mathbb F)} ]</p>
+<p>$ \boxed{\varphi\in\mathcal L(V,\mathbb F)} $</p>
 <p>也就是说，它的 output 是一个 <strong>scalar</strong>，而不是另一个 vector space 中的 vector。</p>
 <h3 id="Dual-Space"><a href="#Dual-Space" class="headerlink" title="Dual Space"></a>Dual Space</h3><p><strong>Dual space</strong> (V&#39;) 是 V 中所有 linear functionals 构成的 vector space：</p>
-<p>[ \boxed{V&#39;&#x3D;\mathcal L(V,\mathbb F)} ]</p>
+<p>$ \boxed{V&#39;&#x3D;\mathcal L(V,\mathbb F)} $</p>
 <p>因此，(V&#39;) 的 elements 本身都是从 V 到 (\mathbb F) 的 linear maps。</p>
-<h3 id="Dual-Basis"><a href="#Dual-Basis" class="headerlink" title="Dual Basis"></a>Dual Basis</h3><p>设[ v_1,\ldots,v_n ]是 V 的一组 basis。</p>
-<p>那么对应的 <strong>dual basis</strong> 是 (V&#39;) 中的一组 linear functionals：[ \varphi_1,\ldots,\varphi_n ]</p>
-<p>它们满足：[ \boxed{ \varphi_j(v_k)&#x3D; \begin{cases} 1 &amp; k&#x3D;j\ 0 &amp; k\ne j \end{cases} } ]</p>
+<h3 id="Dual-Basis"><a href="#Dual-Basis" class="headerlink" title="Dual Basis"></a>Dual Basis</h3><p>设$ v_1,\ldots,v_n $是 V 的一组 basis。</p>
+<p>那么对应的 <strong>dual basis</strong> 是 (V&#39;) 中的一组 linear functionals：$ \varphi_1,\ldots,\varphi_n $</p>
+<p>它们满足：$ \boxed{ \varphi_j(v_k)&#x3D; \begin{cases} 1 &amp; k&#x3D;j\ 0 &amp; k\ne j \end{cases} } $</p>
 <p>核心是：每个 (\varphi_j) 都只在第 j 个 basis vector 上取值为 1，在其他 basis vectors 上取值为 0。</p>
-<h3 id="Dual-Map"><a href="#Dual-Map" class="headerlink" title="Dual Map"></a>Dual Map</h3><p>设：[ T\in\mathcal L(V,W) ]</p>
-<p>那么它的 <strong>dual map</strong> 是：[ T&#39;\in\mathcal L(W&#39;,V&#39;) ]</p>
-<p>定义为：[ \boxed{T&#39;(\varphi)&#x3D;\varphi\circ T} ]</p>
+<h3 id="Dual-Map"><a href="#Dual-Map" class="headerlink" title="Dual Map"></a>Dual Map</h3><p>设：$ T\in\mathcal L(V,W) $</p>
+<p>那么它的 <strong>dual map</strong> 是：$ T&#39;\in\mathcal L(W&#39;,V&#39;) $</p>
+<p>定义为：$ \boxed{T&#39;(\varphi)&#x3D;\varphi\circ T} $</p>
 <p>其中 (\varphi\in W&#39;)。</p>
 <p>注意映射方向：</p>
-<p>[ T:V\to W ]</p>
-<p>[ \boxed{T&#39;:W&#39;\to V&#39;} ]</p>
+<p>$ T:V\to W $</p>
+<p>$ \boxed{T&#39;:W&#39;\to V&#39;} $</p>
 <h3 id="Annihilator"><a href="#Annihilator" class="headerlink" title="Annihilator"></a>Annihilator</h3><p>设 (U\subseteq V)，定义 U 的 <strong>annihilator</strong>：</p>
-<p>[ \boxed{ U^0&#x3D;{\varphi\in V&#39;:\varphi(u)&#x3D;0 \text{ for all }u\in U} } ]</p>
+<p>$ \boxed{ U^0&#x3D;{\varphi\in V&#39;:\varphi(u)&#x3D;0 \text{ for all }u\in U} } $</p>
 <p>也就是说，(U^0) 是所有在 U 中每个 vector 上都取值为 0 的 linear functionals 所组成的集合。</p>
 <p><strong>Theorem3.125</strong></p>
 <p>设 V 是 finite-dimensional，且 U 是 V 的 subspace，则：</p>
-<p>[ \boxed{\dim U^0&#x3D;\dim V-\dim U} ]</p>
+<p>$ \boxed{\dim U^0&#x3D;\dim V-\dim U} $</p>
 <p><strong>Theorem3.127</strong></p>
 <p>设 V 是 finite-dimensional，U 是 V 的 subspace。</p>
 <p><strong>(a)</strong></p>
-<p>[ \boxed{U^0&#x3D;{0}\iff U&#x3D;V} ]</p>
+<p>$ \boxed{U^0&#x3D;{0}\iff U&#x3D;V} $</p>
 <p>只有当 U 等于整个 V 时，annihilator 才只有 zero functional。</p>
 <p><strong>(b)</strong></p>
-<p>[ \boxed{U^0&#x3D;V&#39;\iff U&#x3D;{0}} ]</p>
+<p>$ \boxed{U^0&#x3D;V&#39;\iff U&#x3D;{0}} $</p>
 <p>当 U 只有 zero vector 时，所有 linear functionals 都属于 (U^0)。</p>
 <p><strong>Theorem3.129 and 3.131</strong></p>
 <p>在 V、W 都 finite-dimensional 的条件下：</p>
-<p>[ \boxed{T\text{ is surjective}\iff T&#39;\text{ is injective}} ]</p>
+<p>$ \boxed{T\text{ is surjective}\iff T&#39;\text{ is injective}} $</p>
 <p>设 V、W 都是 finite-dimensional，且 (T\in\mathcal L(V,W))，则：</p>
-<p>[ \boxed{T\text{ is injective}\iff T&#39;\text{ is surjective}} ]</p>
-</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Joey</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">356</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a></div><div class="follow-links segmented"> <a href="https://github.com/a2664476347a-ai" target="_blank"><i class="fab fa-github"></i>GitHub</a><a href="https://space.bilibili.com/59101931?spm_id_from=333.1007.0.0" target="_blank"><i class="fas fa-tv"></i>Bilibili</a><a href="mailto:a2664476347@gmail.com"><i class="fas fa-envelope"></i>Gmail</a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/%E5%A4%8D%E4%B9%A0%EF%BC%8C%E9%87%8D%E5%A4%8D%E7%9A%84%E7%94%9F%E6%B4%BB/" title="复习，重复的生活">复习，重复的生活</a><time datetime="2026-12-08T20:37:17.000Z" title="Created 2026-12-08 20:37:17">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/" title="高效学习，丝之歌">高效学习，丝之歌</a><time datetime="2026-12-07T20:39:58.000Z" title="Created 2026-12-07 20:39:58">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/North%20Berwick/" title="North Berwick">North Berwick</a><time datetime="2026-12-07T09:13:16.000Z" title="Created 2026-12-07 09:13:16">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/" title="丝之歌，North Berwick">丝之歌，North Berwick</a><time datetime="2026-12-06T23:31:31.000Z" title="Created 2026-12-06 23:31:31">2026-12-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/05/%E5%B0%8F%E6%81%AF%E4%B8%80%E5%A4%A9/" title="小息一天">小息一天</a><time datetime="2026-12-05T22:12:22.000Z" title="Created 2026-12-05 22:12:22">2026-12-05</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%96%9C%E5%A5%BD%E4%B8%8E%E5%B0%B1%E4%B8%9A/" style="font-size: 1.19em; color: #999da1">喜好与就业</a> <a href="/tags/%E6%94%BF%E6%B2%BB/" style="font-size: 1.23em; color: #999ea6">政治</a> <a href="/tags/%E9%97%B2%E6%9D%A5%E6%97%A0%E4%BA%8B/" style="font-size: 1.41em; color: #99a5b7">闲来无事</a> <a href="/tags/%E6%97%A5%E8%AE%B0/" style="font-size: 1.5em; color: #99a9bf">日记</a> <a href="/tags/%E7%90%89%E7%92%83%E7%9A%84%E5%AE%9D%E7%9F%B3/" style="font-size: 1.19em; color: #999da1">琉璃的宝石</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%A7%84%E5%88%92/" style="font-size: 1.37em; color: #99a4b2">行程规划</a> <a href="/tags/%E5%8F%B0%E6%B5%B7/" style="font-size: 1.14em; color: #999b9d">台海</a> <a href="/tags/%E6%AD%BB%E4%BA%A1/" style="font-size: 1.1em; color: #999">死亡</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 1.1em; color: #999">考试</a> <a href="/tags/cs2/" style="font-size: 1.19em; color: #999da1">cs2</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 1.14em; color: #999b9d">读书</a> <a href="/tags/Pudding/" style="font-size: 1.19em; color: #999da1">Pudding</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E5%AE%89%E6%8E%92/" style="font-size: 1.23em; color: #999ea6">行程安排</a> <a href="/tags/%E8%8A%82%E6%97%A5/" style="font-size: 1.14em; color: #999b9d">节日</a> <a href="/tags/%E5%8E%86%E5%8F%B2/" style="font-size: 1.32em; color: #99a2ae">历史</a> <a href="/tags/%E5%8E%9F%E7%A5%9E/" style="font-size: 1.1em; color: #999">原神</a> <a href="/tags/%E7%82%89%E7%9F%B3%E4%BC%A0%E8%AF%B4/" style="font-size: 1.14em; color: #999b9d">炉石传说</a> <a href="/tags/%E7%88%B1%E4%B8%81%E5%A0%A1%E7%94%9F%E6%B4%BB/" style="font-size: 1.41em; color: #99a5b7">爱丁堡生活</a> <a href="/tags/%E6%B1%89%E5%AD%97%E7%BC%A9%E5%86%99/" style="font-size: 1.1em; color: #999">汉字缩写</a> <a href="/tags/%E6%B8%B8%E6%88%8F/" style="font-size: 1.46em; color: #99a7bb">游戏</a> <a href="/tags/%E6%8E%A8%E7%90%86/" style="font-size: 1.1em; color: #999">推理</a> <a href="/tags/%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF/" style="font-size: 1.1em; color: #999">试管婴儿</a> <a href="/tags/galgame/" style="font-size: 1.23em; color: #999ea6">galgame</a> <a href="/tags/svd/" style="font-size: 1.1em; color: #999">svd</a> <a href="/tags/%E4%B8%AD%E4%B8%9C/" style="font-size: 1.14em; color: #999b9d">中东</a> <a href="/tags/%E4%BB%BB%E5%A4%A9%E5%A0%82/" style="font-size: 1.14em; color: #999b9d">任天堂</a> <a href="/tags/%E7%A7%91%E6%99%AE%E7%95%AA/" style="font-size: 1.1em; color: #999">科普番</a> <a href="/tags/%E5%93%88%E4%BC%AF%EF%BC%88%E5%BE%B7%E5%9B%BD%E7%8A%B9%E5%A4%AA%E8%A3%94%E5%8C%96%E5%AD%A6%E5%AE%B6%EF%BC%89/" style="font-size: 1.1em; color: #999">哈伯（德国犹太裔化学家）</a> <a href="/tags/%E5%8A%A8%E6%BC%AB/" style="font-size: 1.14em; color: #999b9d">动漫</a> <a href="/tags/%E6%97%A0%E7%A5%9E%E8%AE%BA/" style="font-size: 1.1em; color: #999">无神论</a> <a href="/tags/%E8%B6%B3%E7%90%83/" style="font-size: 1.28em; color: #99a0aa">足球</a> <a href="/tags/%E7%BD%A2%E5%B7%A5/" style="font-size: 1.1em; color: #999">罢工</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%AE%A1%E5%88%92/" style="font-size: 1.14em; color: #999b9d">行程计划</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" style="font-size: 1.1em; color: #999">线性代数</a> <a href="/tags/%E5%B0%BC%E9%87%87/" style="font-size: 1.1em; color: #999">尼采</a> <a href="/tags/%E6%97%85%E8%A1%8C/" style="font-size: 1.1em; color: #999">旅行</a> <a href="/tags/%E8%83%A1%E9%80%82/" style="font-size: 1.1em; color: #999">胡适</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 1.1em; color: #999">网站</a> <a href="/tags/%E7%A7%91%E5%AD%A6%E5%AE%B6/" style="font-size: 1.1em; color: #999">科学家</a> <a href="/tags/%E9%80%BB%E8%BE%91%E5%AD%A6/" style="font-size: 1.14em; color: #999b9d">逻辑学</a></div></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">356</div></div><div class="webinfo-item"><div class="item-name">Total Word Count :</div><div class="item-count">142.7k</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-09T13:10:06.431Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Joey</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+<p>$ \boxed{T\text{ is injective}\iff T&#39;\text{ is surjective}} $</p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Joey</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">356</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a></div><div class="follow-links segmented"> <a href="https://github.com/a2664476347a-ai" target="_blank"><i class="fab fa-github"></i>GitHub</a><a href="https://space.bilibili.com/59101931?spm_id_from=333.1007.0.0" target="_blank"><i class="fas fa-tv"></i>Bilibili</a><a href="mailto:a2664476347@gmail.com"><i class="fas fa-envelope"></i>Gmail</a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/%E5%A4%8D%E4%B9%A0%EF%BC%8C%E9%87%8D%E5%A4%8D%E7%9A%84%E7%94%9F%E6%B4%BB/" title="复习，重复的生活">复习，重复的生活</a><time datetime="2026-12-08T20:37:17.000Z" title="Created 2026-12-08 20:37:17">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/" title="高效学习，丝之歌">高效学习，丝之歌</a><time datetime="2026-12-07T20:39:58.000Z" title="Created 2026-12-07 20:39:58">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/North%20Berwick/" title="North Berwick">North Berwick</a><time datetime="2026-12-07T09:13:16.000Z" title="Created 2026-12-07 09:13:16">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/" title="丝之歌，North Berwick">丝之歌，North Berwick</a><time datetime="2026-12-06T23:31:31.000Z" title="Created 2026-12-06 23:31:31">2026-12-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/05/%E5%B0%8F%E6%81%AF%E4%B8%80%E5%A4%A9/" title="小息一天">小息一天</a><time datetime="2026-12-05T22:12:22.000Z" title="Created 2026-12-05 22:12:22">2026-12-05</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%85%AC%E5%BC%8F/" style="font-size: 1.14em; color: #999b9d">公式</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" style="font-size: 1.1em; color: #999">线性代数</a> <a href="/tags/%E7%BD%A2%E5%B7%A5/" style="font-size: 1.1em; color: #999">罢工</a> <a href="/tags/%E6%97%A5%E8%AE%B0/" style="font-size: 1.5em; color: #99a9bf">日记</a> <a href="/tags/%E7%90%89%E7%92%83%E7%9A%84%E5%AE%9D%E7%9F%B3/" style="font-size: 1.19em; color: #999da1">琉璃的宝石</a> <a href="/tags/%E5%8A%A8%E6%BC%AB/" style="font-size: 1.14em; color: #999b9d">动漫</a> <a href="/tags/%E8%83%A1%E9%80%82/" style="font-size: 1.1em; color: #999">胡适</a> <a href="/tags/%E5%96%9C%E5%A5%BD%E4%B8%8E%E5%B0%B1%E4%B8%9A/" style="font-size: 1.19em; color: #999da1">喜好与就业</a> <a href="/tags/%E4%BA%92%E8%81%94%E7%BD%91/" style="font-size: 1.37em; color: #99a4b2">互联网</a> <a href="/tags/LPL/" style="font-size: 1.28em; color: #99a0aa">LPL</a> <a href="/tags/%E4%BA%92%E8%81%94%E7%BD%91%E8%88%86%E8%AE%BA/" style="font-size: 1.37em; color: #99a4b2">互联网舆论</a> <a href="/tags/cs2/" style="font-size: 1.19em; color: #999da1">cs2</a> <a href="/tags/%E9%80%BB%E8%BE%91%E5%AD%A6/" style="font-size: 1.14em; color: #999b9d">逻辑学</a> <a href="/tags/%E6%B8%B8%E6%88%8F/" style="font-size: 1.46em; color: #99a7bb">游戏</a> <a href="/tags/%E6%8E%A8%E7%90%86/" style="font-size: 1.1em; color: #999">推理</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 1.1em; color: #999">考试</a> <a href="/tags/%E4%BB%BB%E5%A4%A9%E5%A0%82/" style="font-size: 1.14em; color: #999b9d">任天堂</a> <a href="/tags/%E6%8B%89%E7%93%A6%E9%94%A1/" style="font-size: 1.1em; color: #999">拉瓦锡</a> <a href="/tags/%E7%A7%91%E6%99%AE%E7%95%AA/" style="font-size: 1.1em; color: #999">科普番</a> <a href="/tags/%E4%B8%98%E5%90%89%E5%B0%94/" style="font-size: 1.1em; color: #999">丘吉尔</a> <a href="/tags/%E7%88%B1%E4%B8%81%E5%A0%A1%E7%94%9F%E6%B4%BB/" style="font-size: 1.41em; color: #99a5b7">爱丁堡生活</a> <a href="/tags/%E6%AD%BB%E4%BA%A1/" style="font-size: 1.1em; color: #999">死亡</a> <a href="/tags/%E4%B8%AD%E4%B8%9C/" style="font-size: 1.14em; color: #999b9d">中东</a> <a href="/tags/%E5%93%88%E4%BC%AF%EF%BC%88%E5%BE%B7%E5%9B%BD%E7%8A%B9%E5%A4%AA%E8%A3%94%E5%8C%96%E5%AD%A6%E5%AE%B6%EF%BC%89/" style="font-size: 1.1em; color: #999">哈伯（德国犹太裔化学家）</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%A7%84%E5%88%92/" style="font-size: 1.37em; color: #99a4b2">行程规划</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 1.14em; color: #999b9d">读书</a> <a href="/tags/%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF/" style="font-size: 1.1em; color: #999">试管婴儿</a> <a href="/tags/%E4%BA%BA%E4%B8%8E%E6%9C%BA%E5%99%A8%E4%BA%BA/" style="font-size: 1.14em; color: #999b9d">人与机器人</a> <a href="/tags/%E7%94%B7%E5%A5%B3%E5%AF%B9%E7%AB%8B/" style="font-size: 1.19em; color: #999da1">男女对立</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 1.1em; color: #999">网站</a> <a href="/tags/%E8%8A%82%E6%97%A5/" style="font-size: 1.14em; color: #999b9d">节日</a> <a href="/tags/%E4%BA%9A%E6%89%98%E8%8E%89/" style="font-size: 1.14em; color: #999b9d">亚托莉</a> <a href="/tags/%E9%92%A2%E9%93%81%E9%9B%84%E5%BF%834/" style="font-size: 1.1em; color: #999">钢铁雄心4</a> <a href="/tags/%E7%82%89%E7%9F%B3%E4%BC%A0%E8%AF%B4/" style="font-size: 1.14em; color: #999b9d">炉石传说</a> <a href="/tags/%E6%94%BF%E6%B2%BB/" style="font-size: 1.23em; color: #999ea6">政治</a> <a href="/tags/%E5%B0%BC%E9%87%87/" style="font-size: 1.1em; color: #999">尼采</a> <a href="/tags/%E5%8E%86%E5%8F%B2/" style="font-size: 1.32em; color: #99a2ae">历史</a> <a href="/tags/%E5%8F%B0%E6%B5%B7/" style="font-size: 1.14em; color: #999b9d">台海</a> <a href="/tags/svd/" style="font-size: 1.1em; color: #999">svd</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%AE%A1%E5%88%92/" style="font-size: 1.14em; color: #999b9d">行程计划</a></div></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">356</div></div><div class="webinfo-item"><div class="item-name">Total Word Count :</div><div class="item-count">142.7k</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-09T13:21:44.910Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Joey</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
   const loadMathjax = () => {
     if (!window.MathJax) {
       window.MathJax = {
