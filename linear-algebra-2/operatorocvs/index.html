@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="cn" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Advanced Topics | 私家菜的个人博客</title><meta name="author" content="Joey"><meta name="copyright" content="Joey"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Advanced TopicsFurther developments in linear algebra. 01. Matrix Factorizations QR Factorization Cholesky Factorization Singular Value Decomposition  02. Bilinear and Quadratic Forms Bilinear Forms S">
+<!DOCTYPE html><html lang="cn" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Operator on Complex Vector Space | 私家菜的个人博客</title><meta name="author" content="Joey"><meta name="copyright" content="Joey"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Operator on Complex Vector Space这里的内容很简单，就是有一些不能对角化的矩阵，我们通过多次找$\lambda$来求对角化。 mindmap   root((Chapter 8Operators on Complex Vector Spaces))     8A Generalized Eigenvectors and Nilpotent Operators">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Advanced Topics">
+<meta property="og:title" content="Operator on Complex Vector Space">
 <meta property="og:url" content="https://a2664476347a-ai.github.io/linear-algebra-2/operatorocvs/index.html">
 <meta property="og:site_name" content="私家菜的个人博客">
-<meta property="og:description" content="Advanced TopicsFurther developments in linear algebra. 01. Matrix Factorizations QR Factorization Cholesky Factorization Singular Value Decomposition  02. Bilinear and Quadratic Forms Bilinear Forms S">
+<meta property="og:description" content="Operator on Complex Vector Space这里的内容很简单，就是有一些不能对角化的矩阵，我们通过多次找$\lambda$来求对角化。 mindmap   root((Chapter 8Operators on Complex Vector Spaces))     8A Generalized Eigenvectors and Nilpotent Operators">
 <meta property="og:locale">
 <meta property="og:image" content="https://a2664476347a-ai.github.io/img/important/avatar.jpg">
 <meta property="article:published_time" content="2026-12-05T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T17:55:00.507Z">
+<meta property="article:modified_time" content="2026-12-09T12:50:10.411Z">
 <meta property="article:author" content="Joey">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://a2664476347a-ai.github.io/img/important/avatar.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://a2664476347a-ai.github.io/linear-algebra-2/operatorocvs/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//www.clarity.ms"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="google-site-verification" content="-SA3Essa91Y2Ep02I_lVO46k18Im4ofqJesBiGXFTVA"/><meta name="msvalidate.01" content="C5E544DDD197A5A1F65FF3CC2EAA5B30"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
@@ -151,7 +151,7 @@ btf.addGlobalFn('pjaxComplete', () => {
   },
   autoDarkmode: false
 }</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Advanced Topics',
+  title: 'Operator on Complex Vector Space',
   isHighlightShrink: false,
   isToc: false,
   pageType: 'page'
@@ -159,27 +159,115 @@ btf.addGlobalFn('pjaxComplete', () => {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">356</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">12</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 学习</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/analyse/"><i class="fa-fw fas fa-square-root-alt"></i><span> 数学分析</span></a></li><li><a class="site-page child" href="/categories/linear-algebra/"><i class="fa-fw fas fa-th"></i><span> 线性代数</span></a></li><li><a class="site-page child" href="/categories/philosophy/"><i class="fa-fw fas fa-brain"></i><span> 理论哲学</span></a></li><li><a class="site-page child" href="/categories/practical-philosophy/"><i class="fa-fw fas fa-book-reader"></i><span> 实践哲学</span></a></li><li><a class="site-page child" href="/2026/09/28/%E5%AF%BC%E8%88%AA/"><i class="fa-fw fas fa-pencil-alt"></i><span> 笔记</span></a></li><li><a class="site-page child" href="/categories/other/"><i class="fa-fw fas fa-folder"></i><span> 其他</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图集</span></a></div><div class="menus_item"><a class="site-page" href="/map/"><i class="fa-fw fas fa-plane"></i><span> 旅行</span></a></div><div class="menus_item"><span class="site-page group"><span> 兴趣</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/rankings/"><i class="fa-fw fas fa-trophy"></i><span> 排行榜</span></a></li><li><a class="site-page child" href="/categories/anime/"><i class="fa-fw fas fa-tv"></i><span> 动漫</span></a></li><li><a class="site-page child" href="/categories/game/"><i class="fa-fw fas fa-gamepad"></i><span> 游戏</span></a></li><li><a class="site-page child" href="/categories/film/"><i class="fa-fw fas fa-film"></i><span> 影视</span></a></li><li><a class="site-page child" href="/categories/reading/"><i class="fa-fw fas fa-book-open"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E6%97%A5%E8%AE%B0/"><i class="fa-fw fas fa-pen"></i><span> 日记</span></a></li><li><a class="site-page child" href="/categories/%E6%9D%82%E8%B0%88/"><i class="fa-fw fas fa-comment"></i><span> 杂谈</span></a></li></ul></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/img/important/index.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">私家菜的个人博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 学习</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/analyse/"><i class="fa-fw fas fa-square-root-alt"></i><span> 数学分析</span></a></li><li><a class="site-page child" href="/categories/linear-algebra/"><i class="fa-fw fas fa-th"></i><span> 线性代数</span></a></li><li><a class="site-page child" href="/categories/philosophy/"><i class="fa-fw fas fa-brain"></i><span> 理论哲学</span></a></li><li><a class="site-page child" href="/categories/practical-philosophy/"><i class="fa-fw fas fa-book-reader"></i><span> 实践哲学</span></a></li><li><a class="site-page child" href="/2026/09/28/%E5%AF%BC%E8%88%AA/"><i class="fa-fw fas fa-pencil-alt"></i><span> 笔记</span></a></li><li><a class="site-page child" href="/categories/other/"><i class="fa-fw fas fa-folder"></i><span> 其他</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图集</span></a></div><div class="menus_item"><a class="site-page" href="/map/"><i class="fa-fw fas fa-plane"></i><span> 旅行</span></a></div><div class="menus_item"><span class="site-page group"><span> 兴趣</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/rankings/"><i class="fa-fw fas fa-trophy"></i><span> 排行榜</span></a></li><li><a class="site-page child" href="/categories/anime/"><i class="fa-fw fas fa-tv"></i><span> 动漫</span></a></li><li><a class="site-page child" href="/categories/game/"><i class="fa-fw fas fa-gamepad"></i><span> 游戏</span></a></li><li><a class="site-page child" href="/categories/film/"><i class="fa-fw fas fa-film"></i><span> 影视</span></a></li><li><a class="site-page child" href="/categories/reading/"><i class="fa-fw fas fa-book-open"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E6%97%A5%E8%AE%B0/"><i class="fa-fw fas fa-pen"></i><span> 日记</span></a></li><li><a class="site-page child" href="/categories/%E6%9D%82%E8%B0%88/"><i class="fa-fw fas fa-comment"></i><span> 杂谈</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">Advanced Topics</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h1 id="Advanced-Topics"><a href="#Advanced-Topics" class="headerlink" title="Advanced Topics"></a>Advanced Topics</h1><p>Further developments in linear algebra.</p>
-<h2 id="01-Matrix-Factorizations"><a href="#01-Matrix-Factorizations" class="headerlink" title="01. Matrix Factorizations"></a>01. Matrix Factorizations</h2><ul>
-<li>QR Factorization</li>
-<li>Cholesky Factorization</li>
-<li>Singular Value Decomposition</li>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">356</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">12</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 学习</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/analyse/"><i class="fa-fw fas fa-square-root-alt"></i><span> 数学分析</span></a></li><li><a class="site-page child" href="/categories/linear-algebra/"><i class="fa-fw fas fa-th"></i><span> 线性代数</span></a></li><li><a class="site-page child" href="/categories/philosophy/"><i class="fa-fw fas fa-brain"></i><span> 理论哲学</span></a></li><li><a class="site-page child" href="/categories/practical-philosophy/"><i class="fa-fw fas fa-book-reader"></i><span> 实践哲学</span></a></li><li><a class="site-page child" href="/2026/09/28/%E5%AF%BC%E8%88%AA/"><i class="fa-fw fas fa-pencil-alt"></i><span> 笔记</span></a></li><li><a class="site-page child" href="/categories/other/"><i class="fa-fw fas fa-folder"></i><span> 其他</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图集</span></a></div><div class="menus_item"><a class="site-page" href="/map/"><i class="fa-fw fas fa-plane"></i><span> 旅行</span></a></div><div class="menus_item"><span class="site-page group"><span> 兴趣</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/rankings/"><i class="fa-fw fas fa-trophy"></i><span> 排行榜</span></a></li><li><a class="site-page child" href="/categories/anime/"><i class="fa-fw fas fa-tv"></i><span> 动漫</span></a></li><li><a class="site-page child" href="/categories/game/"><i class="fa-fw fas fa-gamepad"></i><span> 游戏</span></a></li><li><a class="site-page child" href="/categories/film/"><i class="fa-fw fas fa-film"></i><span> 影视</span></a></li><li><a class="site-page child" href="/categories/reading/"><i class="fa-fw fas fa-book-open"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E6%97%A5%E8%AE%B0/"><i class="fa-fw fas fa-pen"></i><span> 日记</span></a></li><li><a class="site-page child" href="/categories/%E6%9D%82%E8%B0%88/"><i class="fa-fw fas fa-comment"></i><span> 杂谈</span></a></li></ul></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/img/important/index.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">私家菜的个人博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 学习</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/analyse/"><i class="fa-fw fas fa-square-root-alt"></i><span> 数学分析</span></a></li><li><a class="site-page child" href="/categories/linear-algebra/"><i class="fa-fw fas fa-th"></i><span> 线性代数</span></a></li><li><a class="site-page child" href="/categories/philosophy/"><i class="fa-fw fas fa-brain"></i><span> 理论哲学</span></a></li><li><a class="site-page child" href="/categories/practical-philosophy/"><i class="fa-fw fas fa-book-reader"></i><span> 实践哲学</span></a></li><li><a class="site-page child" href="/2026/09/28/%E5%AF%BC%E8%88%AA/"><i class="fa-fw fas fa-pencil-alt"></i><span> 笔记</span></a></li><li><a class="site-page child" href="/categories/other/"><i class="fa-fw fas fa-folder"></i><span> 其他</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图集</span></a></div><div class="menus_item"><a class="site-page" href="/map/"><i class="fa-fw fas fa-plane"></i><span> 旅行</span></a></div><div class="menus_item"><span class="site-page group"><span> 兴趣</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/rankings/"><i class="fa-fw fas fa-trophy"></i><span> 排行榜</span></a></li><li><a class="site-page child" href="/categories/anime/"><i class="fa-fw fas fa-tv"></i><span> 动漫</span></a></li><li><a class="site-page child" href="/categories/game/"><i class="fa-fw fas fa-gamepad"></i><span> 游戏</span></a></li><li><a class="site-page child" href="/categories/film/"><i class="fa-fw fas fa-film"></i><span> 影视</span></a></li><li><a class="site-page child" href="/categories/reading/"><i class="fa-fw fas fa-book-open"></i><span> 阅读</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E6%97%A5%E8%AE%B0/"><i class="fa-fw fas fa-pen"></i><span> 日记</span></a></li><li><a class="site-page child" href="/categories/%E6%9D%82%E8%B0%88/"><i class="fa-fw fas fa-comment"></i><span> 杂谈</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">Operator on Complex Vector Space</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h1 id="Operator-on-Complex-Vector-Space"><a href="#Operator-on-Complex-Vector-Space" class="headerlink" title="Operator on Complex Vector Space"></a>Operator on Complex Vector Space</h1><p>这里的内容很简单，就是有一些不能对角化的矩阵，我们通过多次找$\lambda$来求对角化。</p>
+<pre class="mermaid">mindmap
+  root((Chapter 8<br/>Operators on Complex Vector Spaces))
+    8A Generalized Eigenvectors and Nilpotent Operators
+      Null Spaces of Powers
+      Generalized Eigenvectors
+      Nilpotent Operators
+    8B Generalized Eigenspace Decomposition
+      Generalized Eigenspaces
+      Decomposition Theorem
+      Multiplicity of Eigenvalues
+    8C Consequences of Generalized Eigenspace Decomposition
+      Square Roots of Operators
+      Jordan Form
+      Jordan Blocks
+    8D Trace
+      Definition of Trace
+      Properties of Trace</pre>
+
+<hr>
+<h2 id="Generalized-Eigenvectors-and-Nilpotent-Operators"><a href="#Generalized-Eigenvectors-and-Nilpotent-Operators" class="headerlink" title="Generalized Eigenvectors and Nilpotent Operators"></a>Generalized Eigenvectors and Nilpotent Operators</h2><h3 id="Null-Spaces-of-Powers-of-an-Operator"><a href="#Null-Spaces-of-Powers-of-an-Operator" class="headerlink" title="Null Spaces of Powers of an Operator"></a>Null Spaces of Powers of an Operator</h3><p>首先研究一个非常重要的性质：</p>
+<p>[ \operatorname{null}T^0 \subseteq \operatorname{null}T \subseteq \operatorname{null}T^2 \subseteq\cdots ]</p>
+<h3 id="Generalized-Eigenvectors"><a href="#Generalized-Eigenvectors" class="headerlink" title="Generalized Eigenvectors"></a>Generalized Eigenvectors</h3><p>正如上面所说普通特征向量满足：[ (T-\lambda I)v&#x3D;0 ]</p>
+<p>本章推广为：[ (T-\lambda I)^k v&#x3D;0 ]</p>
+<h3 id="Nilpotent-Operators"><a href="#Nilpotent-Operators" class="headerlink" title="Nilpotent Operators"></a>Nilpotent Operators</h3><p>满足：[ T^k&#x3D;0 ]的线性算子被称为 Nilpotent Operators。</p>
+<hr>
+<h2 id="Generalized-Eigenspace-Decomposition"><a href="#Generalized-Eigenspace-Decomposition" class="headerlink" title="Generalized Eigenspace Decomposition"></a>Generalized Eigenspace Decomposition</h2><h3 id="Generalized-Eigenspaces"><a href="#Generalized-Eigenspaces" class="headerlink" title="Generalized Eigenspaces"></a>Generalized Eigenspaces</h3><p>正式定义：</p>
+<p>[ G(\lambda,T)&#x3D; {v\in V:(T-\lambda I)^kv&#x3D;0 \text{ for some }k\geq1} ]</p>
+<p>它包含：</p>
+<ul>
+<li>所有对应于 (\lambda) 的普通 Eigenvectors。</li>
+<li>所有对应于 (\lambda) 的 Generalized Eigenvectors。</li>
+<li>零向量。</li>
 </ul>
-<h2 id="02-Bilinear-and-Quadratic-Forms"><a href="#02-Bilinear-and-Quadratic-Forms" class="headerlink" title="02. Bilinear and Quadratic Forms"></a>02. Bilinear and Quadratic Forms</h2><ul>
-<li>Bilinear Forms</li>
-<li>Symmetric Bilinear Forms</li>
-<li>Quadratic Forms</li>
-</ul>
-<h2 id="03-Multilinear-Algebra"><a href="#03-Multilinear-Algebra" class="headerlink" title="03. Multilinear Algebra"></a>03. Multilinear Algebra</h2><ul>
-<li>Multilinear Forms</li>
-<li>Alternating Multilinear Forms</li>
-<li>Tensor Products</li>
-</ul>
-<h2 id="04-Determinants"><a href="#04-Determinants" class="headerlink" title="04. Determinants"></a>04. Determinants</h2><ul>
-<li>Determinants</li>
-<li>Properties of Determinants</li>
-</ul>
-</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Joey</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">356</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a></div><div class="follow-links segmented"> <a href="https://github.com/a2664476347a-ai" target="_blank"><i class="fab fa-github"></i>GitHub</a><a href="https://space.bilibili.com/59101931?spm_id_from=333.1007.0.0" target="_blank"><i class="fas fa-tv"></i>Bilibili</a><a href="mailto:a2664476347@gmail.com"><i class="fas fa-envelope"></i>Gmail</a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/%E5%A4%8D%E4%B9%A0%EF%BC%8C%E9%87%8D%E5%A4%8D%E7%9A%84%E7%94%9F%E6%B4%BB/" title="复习，重复的生活">复习，重复的生活</a><time datetime="2026-12-08T20:37:17.000Z" title="Created 2026-12-08 20:37:17">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/" title="高效学习，丝之歌">高效学习，丝之歌</a><time datetime="2026-12-07T20:39:58.000Z" title="Created 2026-12-07 20:39:58">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/North%20Berwick/" title="North Berwick">North Berwick</a><time datetime="2026-12-07T09:13:16.000Z" title="Created 2026-12-07 09:13:16">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/" title="丝之歌，North Berwick">丝之歌，North Berwick</a><time datetime="2026-12-06T23:31:31.000Z" title="Created 2026-12-06 23:31:31">2026-12-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/05/%E5%B0%8F%E6%81%AF%E4%B8%80%E5%A4%A9/" title="小息一天">小息一天</a><time datetime="2026-12-05T22:12:22.000Z" title="Created 2026-12-05 22:12:22">2026-12-05</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E4%BA%9A%E6%89%98%E8%8E%89/" style="font-size: 1.14em; color: #999b9d">亚托莉</a> <a href="/tags/svd/" style="font-size: 1.1em; color: #999">svd</a> <a href="/tags/%E9%97%B2%E6%9D%A5%E6%97%A0%E4%BA%8B/" style="font-size: 1.41em; color: #99a5b7">闲来无事</a> <a href="/tags/%E5%8F%B0%E6%B5%B7/" style="font-size: 1.14em; color: #999b9d">台海</a> <a href="/tags/%E9%92%A2%E9%93%81%E9%9B%84%E5%BF%834/" style="font-size: 1.1em; color: #999">钢铁雄心4</a> <a href="/tags/%E6%94%BF%E6%B2%BB/" style="font-size: 1.23em; color: #999ea6">政治</a> <a href="/tags/%E5%B0%BC%E9%87%87/" style="font-size: 1.1em; color: #999">尼采</a> <a href="/tags/%E9%80%BB%E8%BE%91%E5%AD%A6/" style="font-size: 1.14em; color: #999b9d">逻辑学</a> <a href="/tags/%E7%82%89%E7%9F%B3%E4%BC%A0%E8%AF%B4/" style="font-size: 1.14em; color: #999b9d">炉石传说</a> <a href="/tags/%E6%97%85%E8%A1%8C/" style="font-size: 1.1em; color: #999">旅行</a> <a href="/tags/Pudding/" style="font-size: 1.19em; color: #999da1">Pudding</a> <a href="/tags/%E8%8A%82%E6%97%A5/" style="font-size: 1.14em; color: #999b9d">节日</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 1.1em; color: #999">网站</a> <a href="/tags/%E4%BA%92%E8%81%94%E7%BD%91/" style="font-size: 1.37em; color: #99a4b2">互联网</a> <a href="/tags/%E6%B1%89%E5%AD%97%E7%BC%A9%E5%86%99/" style="font-size: 1.1em; color: #999">汉字缩写</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" style="font-size: 1.1em; color: #999">线性代数</a> <a href="/tags/%E6%97%A5%E8%AE%B0/" style="font-size: 1.5em; color: #99a9bf">日记</a> <a href="/tags/%E5%93%88%E4%BC%AF%EF%BC%88%E5%BE%B7%E5%9B%BD%E7%8A%B9%E5%A4%AA%E8%A3%94%E5%8C%96%E5%AD%A6%E5%AE%B6%EF%BC%89/" style="font-size: 1.1em; color: #999">哈伯（德国犹太裔化学家）</a> <a href="/tags/%E4%B8%98%E5%90%89%E5%B0%94/" style="font-size: 1.1em; color: #999">丘吉尔</a> <a href="/tags/%E7%A7%91%E5%AD%A6%E5%AE%B6/" style="font-size: 1.1em; color: #999">科学家</a> <a href="/tags/%E4%BB%BB%E5%A4%A9%E5%A0%82/" style="font-size: 1.14em; color: #999b9d">任天堂</a> <a href="/tags/SAOP/" style="font-size: 1.1em; color: #999">SAOP</a> <a href="/tags/%E6%97%A0%E7%A5%9E%E8%AE%BA/" style="font-size: 1.1em; color: #999">无神论</a> <a href="/tags/%E6%8E%A8%E7%90%86/" style="font-size: 1.1em; color: #999">推理</a> <a href="/tags/cs2/" style="font-size: 1.19em; color: #999da1">cs2</a> <a href="/tags/%E5%85%AC%E5%BC%8F/" style="font-size: 1.14em; color: #999b9d">公式</a> <a href="/tags/%E4%BA%92%E8%81%94%E7%BD%91%E8%88%86%E8%AE%BA/" style="font-size: 1.37em; color: #99a4b2">互联网舆论</a> <a href="/tags/%E6%AD%BB%E4%BA%A1/" style="font-size: 1.1em; color: #999">死亡</a> <a href="/tags/%E7%94%B7%E5%A5%B3%E5%AF%B9%E7%AB%8B/" style="font-size: 1.19em; color: #999da1">男女对立</a> <a href="/tags/%E5%8E%86%E5%8F%B2/" style="font-size: 1.32em; color: #99a2ae">历史</a> <a href="/tags/%E6%B8%B8%E6%88%8F/" style="font-size: 1.46em; color: #99a7bb">游戏</a> <a href="/tags/%E7%88%B1%E4%B8%81%E5%A0%A1%E7%94%9F%E6%B4%BB/" style="font-size: 1.41em; color: #99a5b7">爱丁堡生活</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 1.1em; color: #999">考试</a> <a href="/tags/%E5%96%9C%E5%A5%BD%E4%B8%8E%E5%B0%B1%E4%B8%9A/" style="font-size: 1.19em; color: #999da1">喜好与就业</a> <a href="/tags/LPL/" style="font-size: 1.28em; color: #99a0aa">LPL</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%AE%A1%E5%88%92/" style="font-size: 1.14em; color: #999b9d">行程计划</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%A7%84%E5%88%92/" style="font-size: 1.37em; color: #99a4b2">行程规划</a> <a href="/tags/%E4%B8%AD%E4%B8%9C/" style="font-size: 1.14em; color: #999b9d">中东</a> <a href="/tags/%E8%B6%B3%E7%90%83/" style="font-size: 1.28em; color: #99a0aa">足球</a> <a href="/tags/galgame/" style="font-size: 1.23em; color: #999ea6">galgame</a></div></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">356</div></div><div class="webinfo-item"><div class="item-name">Total Word Count :</div><div class="item-count">142.7k</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-08T20:40:18.108Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Joey</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+<p>因此：</p>
+<p>[ E(\lambda,T)\subseteq G(\lambda,T) ]</p>
+<p>一个很有用的结论是：</p>
+<p>[ \boxed{ G(\lambda,T)&#x3D; \operatorname{null}(T-\lambda I)^{\dim V} } ]</p>
+<h3 id="Generalized-Eigenspace-Decomposition-1"><a href="#Generalized-Eigenspace-Decomposition-1" class="headerlink" title="Generalized Eigenspace Decomposition"></a>Generalized Eigenspace Decomposition</h3><p>将向量空间分解为不同 eigenvalues 对应的 generalized eigenspaces：</p>
+<p>[ V&#x3D;G(\lambda_1,T)\oplus\cdots\oplus G(\lambda_m,T) ]</p>
+<p>它告诉我们，即使不能 diagonalize，仍然可以按照不同特征值分解整个向量空间。</p>
+<h3 id="Multiplicity-of-an-Eigenvalue"><a href="#Multiplicity-of-an-Eigenvalue" class="headerlink" title="Multiplicity of an Eigenvalue"></a>Multiplicity of an Eigenvalue</h3><p>Axler 在这里定义了 Eigenvalue 的 Multiplicity。</p>
+<p>[ \boxed{ \operatorname{mult}(\lambda,T) &#x3D; \dim G(\lambda,T) } ]</p>
+<h3 id="Block-Diagonal-Matrices"><a href="#Block-Diagonal-Matrices" class="headerlink" title="Block Diagonal Matrices"></a>Block Diagonal Matrices</h3><p>既然：</p>
+<p>[ V&#x3D;G(\lambda_1,T)\oplus\cdots\oplus G(\lambda_m,T) ]</p>
+<p>我们可以分别为每个 Generalized Eigenspace 选择 Basis，然后把它们组合起来。</p>
+<p>这样得到的 Matrix 就具有 Block Diagonal Structure：</p>
+<p>[ A&#x3D; \begin{pmatrix} A_1&amp;0&amp;0\ 0&amp;A_2&amp;0\ 0&amp;0&amp;A_3 \end{pmatrix} ]</p>
+<p>其中每个 Block 对应一个 Eigenvalue。</p>
+<p>更进一步，Axler 证明可以选择 Basis，使每个 Block 都是 Upper Triangular，而且对角线元素全部相同：</p>
+<p>[ A_k&#x3D; \begin{pmatrix} \lambda_k&amp;<em>&amp;</em>\ 0&amp;\lambda_k&amp;*\ 0&amp;0&amp;\lambda_k \end{pmatrix} ]</p>
+<p>这比普通的 Upper Triangular Matrix 更有结构。</p>
+<hr>
+<h2 id="Consequences-of-Generalized-Eigenspace-Decomposition"><a href="#Consequences-of-Generalized-Eigenspace-Decomposition" class="headerlink" title="Consequences of Generalized Eigenspace Decomposition"></a>Consequences of Generalized Eigenspace Decomposition</h2><h3 id="Square-Roots-of-Operators"><a href="#Square-Roots-of-Operators" class="headerlink" title="Square Roots of Operators"></a>Square Roots of Operators</h3><p>Axler 首先证明：</p>
+<blockquote>
+<p><strong>Identity Plus Nilpotent Has a Square Root</strong></p>
+</blockquote>
+<p>如果 (T) 是 Nilpotent，那么：</p>
+<p>[ \boxed{I+T\text{ has a square root}} ]</p>
+<p>可以参考普通函数的 Taylor Expansion：</p>
+<p>[ \sqrt{1+x} &#x3D; 1+\frac12x-\frac18x^2+\cdots ]</p>
+<p>将 (x) 替换为 Nilpotent Operator (T)。</p>
+<p>因为某个幂次之后：[ T^m&#x3D;0 ]</p>
+<p>所以原本无限的表达式会变成有限项。</p>
+<p>随后得到本节的重要结论：</p>
+<blockquote>
+<p><strong>Over Complex Vector Spaces, Invertible Operators Have Square Roots</strong></p>
+</blockquote>
+<p>如果 (V) 是复向量空间，并且 (T) 可逆，那么：</p>
+<p>[ \boxed{\exists R\in\mathcal L(V),\quad R^2&#x3D;T} ]</p>
+<h3 id="Jordan-Form"><a href="#Jordan-Form" class="headerlink" title="Jordan Form!!!"></a>Jordan Form!!!</h3><p>一个 Basis，如果使得 Operator 的 Matrix 具有以下 Block Diagonal 形式，就称为 Jordan Basis：</p>
+<p>[ J&#x3D; \begin{pmatrix} J_1&amp;0&amp;0\ 0&amp;J_2&amp;0\ 0&amp;0&amp;J_3 \end{pmatrix} ]</p>
+<p>其中每个 Jordan Block 都具有如下形式：</p>
+<p>[ J_k&#x3D; \begin{pmatrix} \lambda&amp;1&amp;0&amp;0\ 0&amp;\lambda&amp;1&amp;0\ 0&amp;0&amp;\lambda&amp;1\ 0&amp;0&amp;0&amp;\lambda \end{pmatrix} ]</p>
+<p>这里有几个特点：</p>
+<ol>
+<li>对角线上的元素全部相同。</li>
+<li>对角线上方紧邻的一条线全部为 1。</li>
+<li>其他位置全部为 0。</li>
+</ol>
+<hr>
+<h2 id="Trace-A-Connection-Between-Matrices-and-Operators-LA1学过，但不是这里的重点"><a href="#Trace-A-Connection-Between-Matrices-and-Operators-LA1学过，但不是这里的重点" class="headerlink" title="Trace: A Connection Between Matrices and Operators(LA1学过，但不是这里的重点)"></a>Trace: A Connection Between Matrices and Operators(LA1学过，但不是这里的重点)</h2><h3 id="Trace-of-a-Matrix"><a href="#Trace-of-a-Matrix" class="headerlink" title="Trace of a Matrix"></a>Trace of a Matrix</h3><p>对于一个 Square Matrix：</p>
+<p>[ A&#x3D; \begin{pmatrix} a_{11}&amp;a_{12}\ a_{21}&amp;a_{22} \end{pmatrix} ]</p>
+<p>定义：</p>
+<p>[ \boxed{\operatorname{tr}(A)&#x3D;a_{11}+a_{22}} ]</p>
+<p>也就是所有 Diagonal Entries 的和。</p>
+<p><strong>Theorem 1</strong></p>
+<p>如果 (A) 是 (m\times n) Matrix，(B) 是 (n\times m) Matrix，那么：</p>
+<p>[ \boxed{\operatorname{tr}(AB)&#x3D;\operatorname{tr}(BA)} ]</p>
+<p><strong>Theorem 2：Trace Is Independent of Basis</strong></p>
+<p>这是本节最重要的结论之一。</p>
+<p>假设 (T\in\mathcal L(V))，无论选择哪一个 Basis：</p>
+<p>[ \operatorname{tr}(\mathcal M(T,\mathcal B_1)) &#x3D; \operatorname{tr}(\mathcal M(T,\mathcal B_2)) ]</p>
+<p>因此我们可以正式定义：</p>
+<p>[ \boxed{ \operatorname{tr}(T) &#x3D; \operatorname{tr}(\mathcal M(T,\mathcal B)) } ]</p>
+<p>这里的 Basis 可以任意选择。</p>
+<h3 id="Trace-and-Eigenvalues"><a href="#Trace-and-Eigenvalues" class="headerlink" title="Trace and Eigenvalues"></a>Trace and Eigenvalues</h3><p>对于有限维复向量空间：</p>
+<p>[ \boxed{ \operatorname{tr}(T) &#x3D; \sum_{\lambda} \operatorname{mult}(\lambda,T)\lambda } ]</p>
+<p>也就是说：</p>
+<p><strong>Trace 等于所有 Eigenvalues 按照 Algebraic Multiplicity 重复计算后的总和。</strong></p>
+<h3 id="Trace-Is-Linear"><a href="#Trace-Is-Linear" class="headerlink" title="Trace Is Linear"></a>Trace Is Linear</h3><p>最后，Trace 满足：</p>
+<p>[ \operatorname{tr}(S+T) &#x3D; \operatorname{tr}(S)+\operatorname{tr}(T) ]</p>
+<p>[ \operatorname{tr}(cT) &#x3D; c\operatorname{tr}(T) ]</p>
+<p>并且：</p>
+<p>[ \boxed{\operatorname{tr}(ST)&#x3D;\operatorname{tr}(TS)} ]</p>
+<p>所以：</p>
+<p>[ \operatorname{tr}:\mathcal L(V)\rightarrow\mathbb F ]</p>
+<p>是一个 Linear Functional。</p>
+</div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/important/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Joey</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">356</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">52</div></a></div><div class="follow-links segmented"> <a href="https://github.com/a2664476347a-ai" target="_blank"><i class="fab fa-github"></i>GitHub</a><a href="https://space.bilibili.com/59101931?spm_id_from=333.1007.0.0" target="_blank"><i class="fas fa-tv"></i>Bilibili</a><a href="mailto:a2664476347@gmail.com"><i class="fas fa-envelope"></i>Gmail</a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/%E5%A4%8D%E4%B9%A0%EF%BC%8C%E9%87%8D%E5%A4%8D%E7%9A%84%E7%94%9F%E6%B4%BB/" title="复习，重复的生活">复习，重复的生活</a><time datetime="2026-12-08T20:37:17.000Z" title="Created 2026-12-08 20:37:17">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/%E9%AB%98%E6%95%88%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%9D%E4%B9%8B%E6%AD%8C/" title="高效学习，丝之歌">高效学习，丝之歌</a><time datetime="2026-12-07T20:39:58.000Z" title="Created 2026-12-07 20:39:58">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/07/North%20Berwick/" title="North Berwick">North Berwick</a><time datetime="2026-12-07T09:13:16.000Z" title="Created 2026-12-07 09:13:16">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/%E4%B8%9D%E4%B9%8B%E6%AD%8C%EF%BC%8CNorth%20Berwick/" title="丝之歌，North Berwick">丝之歌，North Berwick</a><time datetime="2026-12-06T23:31:31.000Z" title="Created 2026-12-06 23:31:31">2026-12-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/05/%E5%B0%8F%E6%81%AF%E4%B8%80%E5%A4%A9/" title="小息一天">小息一天</a><time datetime="2026-12-05T22:12:22.000Z" title="Created 2026-12-05 22:12:22">2026-12-05</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%96%9C%E5%A5%BD%E4%B8%8E%E5%B0%B1%E4%B8%9A/" style="font-size: 1.19em; color: #999da1">喜好与就业</a> <a href="/tags/%E6%94%BF%E6%B2%BB/" style="font-size: 1.23em; color: #999ea6">政治</a> <a href="/tags/%E9%97%B2%E6%9D%A5%E6%97%A0%E4%BA%8B/" style="font-size: 1.41em; color: #99a5b7">闲来无事</a> <a href="/tags/%E6%97%A5%E8%AE%B0/" style="font-size: 1.5em; color: #99a9bf">日记</a> <a href="/tags/%E7%90%89%E7%92%83%E7%9A%84%E5%AE%9D%E7%9F%B3/" style="font-size: 1.19em; color: #999da1">琉璃的宝石</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%A7%84%E5%88%92/" style="font-size: 1.37em; color: #99a4b2">行程规划</a> <a href="/tags/%E5%8F%B0%E6%B5%B7/" style="font-size: 1.14em; color: #999b9d">台海</a> <a href="/tags/%E6%AD%BB%E4%BA%A1/" style="font-size: 1.1em; color: #999">死亡</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 1.1em; color: #999">考试</a> <a href="/tags/cs2/" style="font-size: 1.19em; color: #999da1">cs2</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 1.14em; color: #999b9d">读书</a> <a href="/tags/Pudding/" style="font-size: 1.19em; color: #999da1">Pudding</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E5%AE%89%E6%8E%92/" style="font-size: 1.23em; color: #999ea6">行程安排</a> <a href="/tags/%E8%8A%82%E6%97%A5/" style="font-size: 1.14em; color: #999b9d">节日</a> <a href="/tags/%E5%8E%86%E5%8F%B2/" style="font-size: 1.32em; color: #99a2ae">历史</a> <a href="/tags/%E5%8E%9F%E7%A5%9E/" style="font-size: 1.1em; color: #999">原神</a> <a href="/tags/%E7%82%89%E7%9F%B3%E4%BC%A0%E8%AF%B4/" style="font-size: 1.14em; color: #999b9d">炉石传说</a> <a href="/tags/%E7%88%B1%E4%B8%81%E5%A0%A1%E7%94%9F%E6%B4%BB/" style="font-size: 1.41em; color: #99a5b7">爱丁堡生活</a> <a href="/tags/%E6%B1%89%E5%AD%97%E7%BC%A9%E5%86%99/" style="font-size: 1.1em; color: #999">汉字缩写</a> <a href="/tags/%E6%B8%B8%E6%88%8F/" style="font-size: 1.46em; color: #99a7bb">游戏</a> <a href="/tags/%E6%8E%A8%E7%90%86/" style="font-size: 1.1em; color: #999">推理</a> <a href="/tags/%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF/" style="font-size: 1.1em; color: #999">试管婴儿</a> <a href="/tags/galgame/" style="font-size: 1.23em; color: #999ea6">galgame</a> <a href="/tags/svd/" style="font-size: 1.1em; color: #999">svd</a> <a href="/tags/%E4%B8%AD%E4%B8%9C/" style="font-size: 1.14em; color: #999b9d">中东</a> <a href="/tags/%E4%BB%BB%E5%A4%A9%E5%A0%82/" style="font-size: 1.14em; color: #999b9d">任天堂</a> <a href="/tags/%E7%A7%91%E6%99%AE%E7%95%AA/" style="font-size: 1.1em; color: #999">科普番</a> <a href="/tags/%E5%93%88%E4%BC%AF%EF%BC%88%E5%BE%B7%E5%9B%BD%E7%8A%B9%E5%A4%AA%E8%A3%94%E5%8C%96%E5%AD%A6%E5%AE%B6%EF%BC%89/" style="font-size: 1.1em; color: #999">哈伯（德国犹太裔化学家）</a> <a href="/tags/%E5%8A%A8%E6%BC%AB/" style="font-size: 1.14em; color: #999b9d">动漫</a> <a href="/tags/%E6%97%A0%E7%A5%9E%E8%AE%BA/" style="font-size: 1.1em; color: #999">无神论</a> <a href="/tags/%E8%B6%B3%E7%90%83/" style="font-size: 1.28em; color: #99a0aa">足球</a> <a href="/tags/%E7%BD%A2%E5%B7%A5/" style="font-size: 1.1em; color: #999">罢工</a> <a href="/tags/%E8%A1%8C%E7%A8%8B%E8%AE%A1%E5%88%92/" style="font-size: 1.14em; color: #999b9d">行程计划</a> <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" style="font-size: 1.1em; color: #999">线性代数</a> <a href="/tags/%E5%B0%BC%E9%87%87/" style="font-size: 1.1em; color: #999">尼采</a> <a href="/tags/%E6%97%85%E8%A1%8C/" style="font-size: 1.1em; color: #999">旅行</a> <a href="/tags/%E8%83%A1%E9%80%82/" style="font-size: 1.1em; color: #999">胡适</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 1.1em; color: #999">网站</a> <a href="/tags/%E7%A7%91%E5%AD%A6%E5%AE%B6/" style="font-size: 1.1em; color: #999">科学家</a> <a href="/tags/%E9%80%BB%E8%BE%91%E5%AD%A6/" style="font-size: 1.14em; color: #999b9d">逻辑学</a></div></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">356</div></div><div class="webinfo-item"><div class="item-name">Total Word Count :</div><div class="item-count">142.7k</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-09T13:10:06.431Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Joey</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
   const loadMathjax = () => {
     if (!window.MathJax) {
       window.MathJax = {
@@ -574,6 +662,81 @@ btf.addGlobalFn('pjaxComplete', () => {
 
   btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
   window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'a2664476347a-ai/blog-comments',
+      'data-repo-id': 'R_kgDORkgtKg',
+      'data-category-id': 'DIC_kwDORkgtKs4C4LUQ',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
 })()</script></div><script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script><script>
 mermaid.initialize({
   startOnLoad: true,
