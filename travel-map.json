@@ -1,27 +1,48 @@
 [
   {
-    "name": "North Berwick",
+    "name": "下杜登瀑布",
+    "lat": 36.8509029,
+    "lng": 30.770346,
+    "image": "/img/Turkey/ldw.jpg",
+    "url": "/2026/12/20/Lower Duden Waterfalls"
+  },
+  {
+    "name": "科尼亚阿尔特海滩",
+    "lat": 36.8638282,
+    "lng": 30.6391042,
+    "image": "/img/Turkey/Konyaalti_Beach_Antalya.webp",
+    "url": "/2026/12/20/Konyaaltı Beaches"
+  },
+  {
+    "name": "卡莱伊奇古城",
+    "lat": 36.879368,
+    "lng": 30.7052689,
+    "image": "/img/Turkey/kot.jpg",
+    "url": "/2026/12/20/Kaleiçi Old Town"
+  },
+  {
+    "name": "北伯立克",
     "lat": 56.0591838,
     "lng": -2.7235679,
     "image": "/img/Edinburgh/NB.jpg",
     "url": "/2026/12/07/North Berwick"
   },
   {
-    "name": "Dean Village",
+    "name": "迪恩村",
     "lat": 55.9524848,
     "lng": -3.2173783,
     "image": "/img/Edinburgh/DV.jpg",
     "url": "/2026/12/02/Dean Village"
   },
   {
-    "name": "queensferry",
+    "name": "女王轮渡",
     "lat": 55.9920474,
     "lng": -3.39229191,
     "image": "/img/Edinburgh/queensferry.jpg",
     "url": "/2026/11/29/queensferry"
   },
   {
-    "name": "Cramond Beach",
+    "name": "克拉蒙德海滩",
     "lat": 55.9814386,
     "lng": -3.2981664,
     "image": "/img/Edinburgh/Cramond-beach.jpg",
