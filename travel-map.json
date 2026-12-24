@@ -1,5 +1,40 @@
 [
   {
+    "name": "乌奇萨城堡",
+    "lat": 38.6282274,
+    "lng": 34.8043672,
+    "image": "/img//.jpg",
+    "url": "/2026/12/24/Uchisar-Castle"
+  },
+  {
+    "name": "泽尔维露天博物馆",
+    "lat": 38.6636453,
+    "lng": 34.8456133,
+    "image": "/img//.jpg",
+    "url": "/2026/12/24/Zelve-Open-Air-Museum"
+  },
+  {
+    "name": "格雷梅露天博物馆",
+    "lat": 38.6405292,
+    "lng": 34.8321106,
+    "image": "/img//.jpg",
+    "url": "/2026/12/24/Goreme-Open-Air-Museum"
+  },
+  {
+    "name": "热气球观景点",
+    "lat": 38.6488027,
+    "lng": 34.8200982,
+    "image": "/img//.jpg",
+    "url": "/2026/12/24/balloon"
+  },
+  {
+    "name": "佩尔盖古城",
+    "lat": 36.960806,
+    "lng": 30.8508916,
+    "image": "/img/Turkey/Ancient-City-of-Perge.jpg\"",
+    "url": "/2026/12/24/Perge Ancient City"
+  },
+  {
     "name": "下杜登瀑布",
     "lat": 36.8509029,
     "lng": 30.770346,
