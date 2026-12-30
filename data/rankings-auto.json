@@ -145,6 +145,13 @@
   ],
   "games": [
     {
+      "title": "《hexologic》",
+      "subtitle": "",
+      "rating": 5,
+      "cover": "/img/other/hexologic.jpg",
+      "url": "/2026/12/30/%E3%80%8Ahexologic%E3%80%8B/"
+    },
+    {
       "title": "《空洞骑士：丝之歌》",
       "subtitle": "",
       "rating": 10,
@@ -218,7 +225,7 @@
       "title": "《极限竞速:地平线6》",
       "subtitle": "",
       "rating": 6,
-      "cover": "/img/important/game.jpg",
+      "cover": "/img/important/dpx6.jpg",
       "url": "/2026/06/10/%E3%80%8A%E6%9E%81%E9%99%90%E7%AB%9E%E9%80%9F-%E5%9C%B0%E5%B9%B3%E7%BA%BF6%E3%80%8B/"
     },
     {
