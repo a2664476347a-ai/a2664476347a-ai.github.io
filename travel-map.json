@@ -1,5 +1,82 @@
 [
   {
+    "name": "奥塔科伊清真寺",
+    "lat": 41.0428244,
+    "lng": 29.0132984,
+    "image": "/img/Turkey/at.jpg",
+    "url": "/2026/12/30/Buyuk-Mecidiye-Camii"
+  },
+  {
+    "name": "加拉塔大桥",
+    "lat": 41.0193397,
+    "lng": 28.9723477,
+    "image": "/img/Turkey/gb.jpg",
+    "url": "/2026/12/30/Galata Köprüsü"
+  },
+  {
+    "name": "加拉塔石塔",
+    "lat": 41.0295391,
+    "lng": 28.9669289,
+    "image": "/img/Turkey/gt.jpg",
+    "url": "/2026/12/30/Galata-Tower"
+  },
+  {
+    "name": "独立大街",
+    "lat": 41.0339336,
+    "lng": 28.9753536,
+    "image": "/img/Turkey/dl.jpg",
+    "url": "/2026/12/30/Taksim-Square"
+  },
+  {
+    "name": "多尔玛巴赫切宫",
+    "lat": 41.0389272,
+    "lng": 29.000625,
+    "image": "/img/Turkey/dp.jpg",
+    "url": "/2026/12/30/Dolmabahce-Palace"
+  },
+  {
+    "name": "托普卡珀宫",
+    "lat": 41.0118147,
+    "lng": 28.981785,
+    "image": "/img/Turkey/tp.jpg",
+    "url": "/2026/12/30/Topkapi-Palace"
+  },
+  {
+    "name": "大巴扎",
+    "lat": 41.0104121,
+    "lng": 28.9674352,
+    "image": "/img/Turkey/dbz.jpg",
+    "url": "/2026/12/26/Grand-Bazaar"
+  },
+  {
+    "name": "地下水宫",
+    "lat": 41.0086117,
+    "lng": 28.9781703,
+    "image": "/img/Turkey/sg.jpg",
+    "url": "/2026/12/26/Basilica-Cistern"
+  },
+  {
+    "name": "圣索菲亚大教堂",
+    "lat": 41.0123217,
+    "lng": 28.9781563,
+    "image": "/img/Turkey/sofia.jpg",
+    "url": "/2026/12/26/Hagia-Sophia"
+  },
+  {
+    "name": "蓝色清真寺",
+    "lat": 41.0087108,
+    "lng": 28.9788052,
+    "image": "/img/Turkey/bm.jpg",
+    "url": "/2026/12/26/Blue-Mosque"
+  },
+  {
+    "name": "巴耶济德二世清真寺",
+    "lat": 41.0100065,
+    "lng": 28.9638531,
+    "image": "/img/Turkey/byjd1.jpg",
+    "url": "/2026/12/26/Beyazit-Mosque"
+  },
+  {
     "name": "乌奇萨城堡",
     "lat": 38.6282274,
     "lng": 34.8043672,
